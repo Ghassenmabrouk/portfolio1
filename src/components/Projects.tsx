@@ -1,0 +1,162 @@
+import React from 'react';
+import { ExternalLink, Github, Smartphone, Shield, Globe, Database } from 'lucide-react';
+
+const Projects = () => {
+  const projects = [
+    {
+      title: 'Taxi App',
+      category: 'Mobile Application',
+      icon: Smartphone,
+      color: 'from-blue-500 to-cyan-500',
+      description: 'A comprehensive mobile application where customers can request rides and select destinations with smart location search functionality.',
+      technologies: ['React Native', 'Expo + EAS', 'OpenRouteService API', 'Google APIs'],
+      features: ['Smart Location Search', 'Real-time Ride Requests', 'Route Optimization', 'User Authentication'],
+      image: 'https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg?auto=compress&cs=tinysrgb&w=500'
+    },
+    {
+      title: 'Secure Backend System',
+      category: 'Backend Development',
+      icon: Shield,
+      color: 'from-green-500 to-emerald-500',
+      description: 'A robust Express.js backend system featuring a comment system with advanced security measures and efficient data management.',
+      technologies: ['Express.js', 'Node.js', 'Security Middleware', 'API Design'],
+      features: ['Profanity Filtering', 'IP-based Rate Limiting', 'CRUD Operations', 'Security Hardening'],
+      image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=500'
+    },
+    {
+      title: 'MEAN Stack Application',
+      category: 'Full-Stack Web App',
+      icon: Globe,
+      color: 'from-purple-500 to-violet-500',
+      description: 'Full-stack web application deployed on Hostinger VPS with enhanced security configurations and optimized performance.',
+      technologies: ['MongoDB', 'Express.js', 'Angular', 'Node.js', 'VPS Deployment'],
+      features: ['Full-Stack Architecture', 'VPS Deployment', 'Enhanced Security', 'Performance Optimization'],
+      image: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=500'
+    },
+    {
+      title: 'Cybersecurity Labs',
+      category: 'Security Research',
+      icon: Database,
+      color: 'from-red-500 to-pink-500',
+      description: 'Virtual environments designed for penetration testing and network defense training using industry-standard tools.',
+      technologies: ['GNS3', 'pfSense', 'VMware', 'Ubuntu', 'Kali Linux'],
+      features: ['Virtual Lab Setup', 'Penetration Testing', 'Network Defense', 'Security Training'],
+      image: 'https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=500'
+    }
+  ];
+
+  return (
+    <section id="projects" className="py-20 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+            Featured Projects
+          </h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            A showcase of my work in web development, mobile apps, and cybersecurity
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+          {projects.map((project, index) => {
+            const Icon = project.icon;
+            
+            return (
+              <div
+                key={project.title}
+                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
+                style={{ animationDelay: `${index * 150}ms` }}
+              >
+                {/* Project Image */}
+                <div className="relative overflow-hidden h-48">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300"></div>
+                  <div className={`absolute top-4 left-4 p-2 rounded-lg bg-gradient-to-r ${project.color} text-white`}>
+                    <Icon size={20} />
+                  </div>
+                </div>
+
+                {/* Project Content */}
+                <div className="p-8">
+                  <div className="flex items-start justify-between mb-4">
+                    <div>
+                      <h3 className="text-2xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
+                        {project.title}
+                      </h3>
+                      <p className="text-blue-600 font-medium text-sm uppercase tracking-wide">
+                        {project.category}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="text-gray-600 mb-6 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Technologies */}
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-gray-800 mb-3 uppercase tracking-wide">Technologies</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm font-medium"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Features */}
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-gray-800 mb-3 uppercase tracking-wide">Key Features</h4>
+                    <div className="grid grid-cols-2 gap-2">
+                      {project.features.map((feature) => (
+                        <div key={feature} className="flex items-center gap-2">
+                          <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${project.color}`}></div>
+                          <span className="text-gray-600 text-sm">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Project Links */}
+                  <div className="flex gap-4 pt-4 border-t">
+                    <button className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-300">
+                      <Github size={16} />
+                      <span className="text-sm font-medium">Code</span>
+                    </button>
+                    <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300">
+                      <ExternalLink size={16} />
+                      <span className="text-sm font-medium">Demo</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Call to Action */}
+        <div className="text-center mt-16">
+          <p className="text-gray-600 mb-6">Want to see more of my work or collaborate on a project?</p>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all duration-300"
+          >
+            Let's Connect
+            <ExternalLink size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
