@@ -1,7 +1,26 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ExternalLink, Github, Smartphone, Shield, Globe, Database } from 'lucide-react';
 
 const Projects = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  
+  const tunisianRiseImages = [
+    '/images/projects/tunisianrise-1.PNG',
+    '/images/projects/tunisianrise-2.PNG',
+    '/images/projects/tunisianrise-3.PNG',
+    '/images/projects/tunisianrise-4.PNG'
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => 
+        (prevIndex + 1) % tunisianRiseImages.length
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const projects = [
     {
       title: 'Tunisian Rise',
@@ -11,7 +30,7 @@ const Projects = () => {
       description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
       technologies: ['React', 'Web App', 'Community Platform', 'Development Projects'],
       features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
-      image: '/images/projects/tunisianrise-1.PNG'
+      images: tunisianRiseImages
     },
     {
       title: 'Secure Backend System',
@@ -70,11 +89,34 @@ const Projects = () => {
               >
                 {/* Project Image */}
                 <div className="relative overflow-hidden h-48">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
+                  {project.images ? (
+                    <div className="relative w-full h-full">
+                      <img
+                        src={project.images[currentImageIndex]}
+                        alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      />
+                      {/* Image indicators */}
+                      <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
+                        {project.images.map((_, index) => (
+                          <div
+                            key={index}
+                            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                              index === currentImageIndex 
+                                ? 'bg-white' 
+                                : 'bg-white/50'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300"></div>
                   <div className={`absolute top-4 left-4 p-2 rounded-lg bg-gradient-to-r ${project.color} text-white`}>
                     <Icon size={20} />
