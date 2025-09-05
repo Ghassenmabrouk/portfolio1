@@ -171,12 +171,12 @@ const Projects = () => {
                   {/* Project Links */}
                   <div className="flex gap-4 pt-4 border-t">
                     <button className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-300">
-                      <Github size={16} />
-                      <span className="text-sm font-medium">Code</span>
+                      <ExternalLink size={16} />
+                      <span className="text-sm font-medium">Video</span>
                     </button>
                     <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300">
                       <ExternalLink size={16} />
-                      <span className="text-sm font-medium">Demo</span>
+                      <span className="text-sm font-medium">View</span>
                     </button>
                   </div>
                 </div>
