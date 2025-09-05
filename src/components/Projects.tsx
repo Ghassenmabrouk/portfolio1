@@ -29,6 +29,7 @@ const Projects = () => {
       color: 'from-blue-500 to-cyan-500',
       description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
       technologies: ['React', 'Web App', 'Community Platform', 'Development Projects'],
+      technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
       features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
       images: tunisianRiseImages
     },
