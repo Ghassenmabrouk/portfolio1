@@ -4,14 +4,14 @@ import { ExternalLink, Github, Smartphone, Shield, Globe, Database } from 'lucid
 const Projects = () => {
   const projects = [
     {
-      title: 'Taxi App',
-      category: 'Mobile Application',
-      icon: Smartphone,
+      title: 'Tunisian Rise',
+      category: 'Web App',
+      icon: Globe,
       color: 'from-blue-500 to-cyan-500',
-      description: 'A comprehensive mobile application where customers can request rides and select destinations with smart location search functionality.',
-      technologies: ['React Native', 'Expo + EAS', 'OpenRouteService API', 'Google APIs'],
-      features: ['Smart Location Search', 'Real-time Ride Requests', 'Route Optimization', 'User Authentication'],
-      image: 'https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg?auto=compress&cs=tinysrgb&w=500'
+      description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
+      technologies: ['React', 'Web App', 'Community Platform', 'Development Projects'],
+      features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
+      image: '/images/projects/tunisianrise-1.PNG'
     },
     {
       title: 'Secure Backend System',
