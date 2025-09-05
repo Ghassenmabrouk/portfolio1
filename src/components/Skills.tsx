@@ -10,10 +10,10 @@ const Skills = () => {
       skills: ['Angular', 'React', 'Node.js', 'Express.js', 'Firebase', 'Firestore']
     },
     {
-      title: 'Mobile Development',
+      title: 'Mobile Apps',
       icon: Smartphone,
       color: 'cyan',
-      skills: ['React Native', 'Expo + EAS', 'API Integration', 'OpenRouteService', 'Google APIs']
+      skills: ['React Native', 'Expo + EAS', 'OpenRouteService', 'Google APIs']
     },
     {
       title: 'Databases',
@@ -22,16 +22,16 @@ const Skills = () => {
       skills: ['SQL', 'PL/SQL', 'Firestore', 'MongoDB']
     },
     {
-      title: 'Cybersecurity',
+      title: 'Backend Security',
       icon: Shield,
       color: 'red',
-      skills: ['Load Testing (wrk, LOIC, HOIC)', 'GNS3', 'pfSense', 'Penetration Testing']
+      skills: ['Helmet.js', 'XSS Protection', 'HPP', 'Rate Limiting', 'CORS', 'Mongo Sanitization']
     },
     {
-      title: 'Tools & Platforms',
+      title: 'Security & Pentesting',
       icon: Server,
       color: 'purple',
-      skills: ['VMware', 'Ubuntu', 'Kali Linux', 'Hostinger VPS']
+      skills: ['DDoS Protection', 'Brute Force Prevention', 'SQL Injection Prevention', 'Kali Linux', 'Ubuntu']
     }
   ];
 

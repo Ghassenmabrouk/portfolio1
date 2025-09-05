@@ -34,41 +34,58 @@ const About = () => {
               </div>
 
               <p className="text-gray-700 leading-relaxed text-lg">
-                I'm a passionate Web Developer from Tunisia with a strong interest in 
+                I'm a professional Web Developer from Tunisia with a strong interest in 
                 <span className="font-semibold text-blue-600"> cybersecurity</span>, 
                 <span className="font-semibold text-cyan-600"> mobile apps</span>, and 
-                <span className="font-semibold text-blue-600"> modern web technologies</span>.
+                <span className="font-semibold text-blue-600"> modern web technologies</span>. 
+                I build clean, efficient, and secure solutions.
               </p>
 
               <p className="text-gray-700 leading-relaxed text-lg">
-                I enjoy building clean, efficient, and secure websites, as well as 
-                experimenting with backend systems and mobile applications. My goal is 
-                to create impactful digital solutions that make a difference.
+                My journey spans from frontend frameworks like Angular and React to backend 
+                technologies with Node.js and Express.js. I also dive deep into cybersecurity 
+                practices, conducting penetration testing and building secure network infrastructures.
               </p>
 
               {/* Highlights */}
               <div className="grid grid-cols-1 gap-4 mt-8">
-                <div className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
-                  <Code className="text-blue-600" size={24} />
+                <div className="flex items-center gap-4 p-4 bg-green-50 rounded-lg">
+                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
                   <div>
-                    <h4 className="font-semibold text-gray-800">Full-Stack Development</h4>
-                    <p className="text-gray-600 text-sm">Modern web apps with React, Angular, and Node.js</p>
+                    <h4 className="font-semibold text-gray-800">Problem Solver</h4>
+                    <p className="text-gray-600 text-sm">Analytical thinking and creative solutions</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 p-4 bg-cyan-50 rounded-lg">
-                  <Shield className="text-cyan-600" size={24} />
+                <div className="flex items-center gap-4 p-4 bg-red-50 rounded-lg">
+                  <Shield className="text-red-600" size={24} />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Cybersecurity Focus</h4>
-                    <p className="text-gray-600 text-sm">Security labs, penetration testing, and secure backend development</p>
+                    <h4 className="font-semibold text-gray-800">Security Focused</h4>
+                    <p className="text-gray-600 text-sm">Ethical hacking & protection from attacks</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
+                  <Code className="text-blue-600" size={24} />
+                  <div>
+                    <h4 className="font-semibold text-gray-800">Full Stack Development</h4>
+                    <p className="text-gray-600 text-sm">Modern frameworks & clean code</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 p-4 bg-orange-50 rounded-lg">
                   <Smartphone className="text-orange-600" size={24} />
                   <div>
-                    <h4 className="font-semibold text-gray-800">Mobile Development</h4>
-                    <p className="text-gray-600 text-sm">React Native apps with modern API integrations</p>
+                    <h4 className="font-semibold text-gray-800">Mobile Apps</h4>
+                    <p className="text-gray-600 text-sm">React Native & cross-platform development</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 p-4 bg-purple-50 rounded-lg">
+                  <div className="w-6 h-6 flex items-center justify-center bg-purple-600 rounded text-white text-xs font-bold">API</div>
+                  <div>
+                    <h4 className="font-semibold text-gray-800">Backend Systems</h4>
+                    <p className="text-gray-600 text-sm">APIs & database architecture</p>
                   </div>
                 </div>
               </div>
