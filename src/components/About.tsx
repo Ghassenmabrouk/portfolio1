@@ -16,7 +16,7 @@ const About = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Profile Image */}
             <div className="relative">
-              <div className="w-80 h-80 mx-auto bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-2">
+              <div className="w-96 h-96 mx-auto bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-2">
                 <img
                   src="https://i.ibb.co/7trj63Hx/portfolioimage.jpg"
                   alt="Ghazi Mefteh"
