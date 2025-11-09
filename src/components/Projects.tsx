@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X } from 'lucide-react';
+import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const Projects = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
+  const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [modalImageIndex, setModalImageIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
+  const [showSwipeHint, setShowSwipeHint] = useState(true);
   
   const tunisianRiseImages = [
     '/images/projects/tunisianrise-1.PNG',
@@ -15,13 +20,38 @@ const Projects = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => 
+      setCurrentImageIndex((prevIndex) =>
         (prevIndex + 1) % tunisianRiseImages.length
       );
     }, 5000);
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const handleKeyPress = (e: KeyboardEvent) => {
+      if (!selectedProject?.images || !selectedImage) return;
+
+      if (e.key === 'ArrowRight') {
+        const nextIndex = (modalImageIndex + 1) % selectedProject.images.length;
+        setModalImageIndex(nextIndex);
+        setSelectedImage(selectedProject.images[nextIndex]);
+        setShowSwipeHint(false);
+      } else if (e.key === 'ArrowLeft') {
+        const prevIndex = modalImageIndex === 0 ? selectedProject.images.length - 1 : modalImageIndex - 1;
+        setModalImageIndex(prevIndex);
+        setSelectedImage(selectedProject.images[prevIndex]);
+        setShowSwipeHint(false);
+      } else if (e.key === 'Escape') {
+        setSelectedImage(null);
+        setSelectedProject(null);
+        setShowSwipeHint(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyPress);
+    return () => window.removeEventListener('keydown', handleKeyPress);
+  }, [selectedProject, selectedImage, modalImageIndex]);
 
   const projects = [
     {
@@ -102,9 +132,13 @@ const Projects = () => {
                   className="relative overflow-hidden h-48 cursor-pointer"
                   onClick={() => {
                     if (project.images) {
+                      setSelectedProject(project);
+                      setModalImageIndex(currentImageIndex);
                       setSelectedImage(project.images[currentImageIndex]);
+                      setShowSwipeHint(true);
                     } else if (project.image) {
                       setSelectedImage(project.image);
+                      setSelectedProject(null);
                     }
                   }}
                 >
@@ -228,21 +262,114 @@ const Projects = () => {
       {/* Image Modal */}
       {selectedImage && (
         <div
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
-          onClick={() => setSelectedImage(null)}
+          className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4"
+          onClick={() => {
+            setSelectedImage(null);
+            setSelectedProject(null);
+            setShowSwipeHint(true);
+          }}
+          onTouchStart={(e) => {
+            setTouchStart(e.targetTouches[0].clientX);
+            setShowSwipeHint(false);
+          }}
+          onTouchMove={(e) => setTouchEnd(e.targetTouches[0].clientX)}
+          onTouchEnd={() => {
+            if (!selectedProject?.images) return;
+
+            if (touchStart - touchEnd > 75) {
+              const nextIndex = (modalImageIndex + 1) % selectedProject.images.length;
+              setModalImageIndex(nextIndex);
+              setSelectedImage(selectedProject.images[nextIndex]);
+            }
+
+            if (touchStart - touchEnd < -75) {
+              const prevIndex = modalImageIndex === 0 ? selectedProject.images.length - 1 : modalImageIndex - 1;
+              setModalImageIndex(prevIndex);
+              setSelectedImage(selectedProject.images[prevIndex]);
+            }
+          }}
         >
           <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors duration-300"
+            onClick={() => {
+              setSelectedImage(null);
+              setSelectedProject(null);
+              setShowSwipeHint(true);
+            }}
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors duration-300 z-20"
           >
             <X size={24} />
           </button>
-          <img
-            src={selectedImage}
-            alt="Project preview"
-            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
+
+          {selectedProject?.images && (
+            <>
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const prevIndex = modalImageIndex === 0 ? selectedProject.images.length - 1 : modalImageIndex - 1;
+                  setModalImageIndex(prevIndex);
+                  setSelectedImage(selectedProject.images[prevIndex]);
+                  setShowSwipeHint(false);
+                }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all duration-300 z-20 backdrop-blur-sm"
+              >
+                <ChevronLeft size={28} />
+              </button>
+
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const nextIndex = (modalImageIndex + 1) % selectedProject.images.length;
+                  setModalImageIndex(nextIndex);
+                  setSelectedImage(selectedProject.images[nextIndex]);
+                  setShowSwipeHint(false);
+                }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all duration-300 z-20 backdrop-blur-sm"
+              >
+                <ChevronRight size={28} />
+              </button>
+            </>
+          )}
+
+          <div className="relative" onClick={(e) => e.stopPropagation()}>
+            <img
+              src={selectedImage}
+              alt="Project preview"
+              className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            />
+
+            {selectedProject?.images && (
+              <>
+                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm">
+                  {selectedProject.images.map((_: any, index: number) => (
+                    <button
+                      key={index}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setModalImageIndex(index);
+                        setSelectedImage(selectedProject.images[index]);
+                        setShowSwipeHint(false);
+                      }}
+                      className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                        index === modalImageIndex
+                          ? 'bg-white w-8'
+                          : 'bg-white/50 hover:bg-white/75'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {showSwipeHint && (
+                  <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-3 rounded-full shadow-lg animate-bounce">
+                    <p className="text-sm font-medium flex items-center gap-2">
+                      <ChevronLeft size={16} />
+                      Swipe or use arrows to navigate
+                      <ChevronRight size={16} />
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
       )}
 
