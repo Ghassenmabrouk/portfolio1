@@ -59,7 +59,7 @@ const Projects = () => {
   const allProjectImages = [
     secureBackendImages,
     tunisianRiseImages,
-    meanStackImages,
+    infectedSoulsImages,
     cybersecurityImages
   ];
 
@@ -68,7 +68,7 @@ const Projects = () => {
       setCurrentImageIndexes((prev) => ({
         0: (prev[0] + 1) % secureBackendImages.length,
         1: (prev[1] + 1) % tunisianRiseImages.length,
-        2: (prev[2] + 1) % meanStackImages.length,
+        2: (prev[2] + 1) % infectedSoulsImages.length,
         3: (prev[3] + 1) % cybersecurityImages.length
       }));
     }, 5000);
@@ -152,7 +152,7 @@ const Projects = () => {
     'Role-Based Access Control'
   ],
   images: infectedSoulsImages, // replace with your actual imported image array
-  videoUrl: Null, // replace with your portal demo video if you have one
+  videoUrl: null, // replace with your portal demo video if you have one
   demoUrl: 'https://admintest.infectedsouls.net/'
 },
 
