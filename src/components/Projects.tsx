@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight, Skull } from 'lucide-react';
 
 const Projects = () => {
   const [currentImageIndexes, setCurrentImageIndexes] = useState<{ [key: number]: number }>({
