@@ -1,95 +1,101 @@
 import React from 'react';
 import { MapPin, Code, Shield, Smartphone } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import { getThemeStyles } from '../utils/themeUtils';
 
 const About = () => {
+  const { currentTheme, theme } = useTheme();
+  const styles = getThemeStyles(currentTheme);
+
   return (
-    <section id="about" className="py-20 bg-white">
+    <section id="about" className={`py-20 ${styles.sectionBg} transition-colors duration-500`}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            About Me
+          <h2 className={`text-4xl md:text-5xl font-bold ${styles.textPrimary} mb-4`}>
+            {currentTheme === 'hacker' ? '> ABOUT_ME' : 'About Me'}
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto"></div>
+          <div className={`w-24 h-1 ${styles.dividerColor} mx-auto`} style={{ background: theme.colors.gradient }}></div>
         </div>
 
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Profile Image */}
             <div className="relative">
-              <div className="w-96 h-96 mx-auto bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-2">
+              <div
+                className={`w-96 h-96 mx-auto ${currentTheme === 'hacker' ? 'border-2' : 'rounded-2xl'} p-2 ${currentTheme === 'hacker' ? styles.cardShadow : ''}`}
+                style={{
+                  background: theme.colors.gradient,
+                  borderColor: currentTheme === 'hacker' ? theme.colors.primary : 'transparent'
+                }}
+              >
                 <img
                   src="https://i.ibb.co/7trj63Hx/portfolioimage.jpg"
-                  alt="Ghazi Mefteh"
-                  className="w-full h-full object-cover rounded-xl"
+                  alt="Ghassen Mabrouk"
+                  className={`w-full h-full object-cover ${currentTheme === 'hacker' ? '' : 'rounded-xl'}`}
                 />
               </div>
-              <div className="absolute -bottom-4 -right-4 bg-orange-500 text-white p-3 rounded-full">
+              <div
+                className={`absolute -bottom-4 -right-4 text-white p-3 ${currentTheme === 'hacker' ? 'border-2' : 'rounded-full'}`}
+                style={{
+                  backgroundColor: theme.colors.accent,
+                  borderColor: currentTheme === 'hacker' ? theme.colors.primary : 'transparent',
+                  boxShadow: currentTheme === 'hacker' ? `0 0 20px ${theme.colors.accent}` : 'none'
+                }}
+              >
                 <MapPin size={24} />
               </div>
             </div>
 
-            {/* About Content */}
             <div className="space-y-6">
-              <div className="flex items-center gap-3 text-gray-600 mb-4">
-                <MapPin size={20} className="text-blue-600" />
-                <span className="text-lg">Tunisia</span>
+              <div className={`flex items-center gap-3 ${styles.textSecondary} mb-4`}>
+                <MapPin size={20} style={{ color: theme.colors.accent }} />
+                <span className="text-lg">
+                  {currentTheme === 'hacker' ? '> Tunisia' : 'Tunisia'}
+                </span>
               </div>
 
-              <p className="text-gray-700 leading-relaxed text-lg">
+              <p className={`${styles.textSecondary} leading-relaxed text-lg`}>
+                {currentTheme === 'hacker' && '// '}
                 I'm a professional Web Developer from Tunisia with a strong interest in
-                <span className="font-semibold text-blue-600"> cybersecurity</span>,
-                <span className="font-semibold text-cyan-600"> mobile apps</span>, and
-                <span className="font-semibold text-blue-600"> modern web technologies</span>.
+                <span className="font-semibold" style={{ color: theme.colors.accent }}> cybersecurity</span>,
+                <span className="font-semibold" style={{ color: theme.colors.primary }}> mobile apps</span>, and
+                <span className="font-semibold" style={{ color: theme.colors.accent }}> modern web technologies</span>.
                 I build clean, efficient, and secure solutions.
               </p>
 
-              <p className="text-gray-700 leading-relaxed text-lg">
-                My journey spans from frontend frameworks like Angular and React to backend 
-                technologies with Node.js and Express.js. I also dive deep into cybersecurity 
+              <p className={`${styles.textSecondary} leading-relaxed text-lg`}>
+                {currentTheme === 'hacker' && '// '}
+                My journey spans from frontend frameworks like Angular and React to backend
+                technologies with Node.js and Express.js. I also dive deep into cybersecurity
                 practices, conducting penetration testing and building secure network infrastructures.
               </p>
 
-              {/* Highlights */}
               <div className="grid grid-cols-1 gap-4 mt-8">
-                <div className="flex items-center gap-4 p-4 bg-green-50 rounded-lg">
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                  <div>
-                    <h4 className="font-semibold text-gray-800">Problem Solver</h4>
-                    <p className="text-gray-600 text-sm">Analytical thinking and creative solutions</p>
+                {[
+                  { icon: <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.accent }}></div>, title: 'Problem Solver', desc: 'Analytical thinking and creative solutions' },
+                  { icon: <Shield size={24} style={{ color: theme.colors.accent }} />, title: 'Security Focused', desc: 'Ethical hacking & protection from attacks' },
+                  { icon: <Code size={24} style={{ color: theme.colors.primary }} />, title: 'Full Stack Development', desc: 'Modern frameworks & clean code' },
+                  { icon: <Smartphone size={24} style={{ color: theme.colors.accent }} />, title: 'Mobile Apps', desc: 'React Native & cross-platform development' },
+                  { icon: <div className="w-6 h-6 flex items-center justify-center rounded text-white text-xs font-bold" style={{ backgroundColor: theme.colors.secondary }}>API</div>, title: 'Backend Systems', desc: 'APIs & database architecture' }
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className={`flex items-center gap-4 p-4 ${styles.cardBg} ${currentTheme === 'hacker' ? 'border' : 'rounded-lg'} transition-all duration-300 hover:scale-105 ${styles.cardHoverShadow}`}
+                    style={{
+                      backgroundColor: `${theme.colors.surface}`,
+                      borderColor: currentTheme === 'hacker' ? theme.colors.border : 'transparent'
+                    }}
+                  >
+                    {item.icon}
+                    <div>
+                      <h4 className={`font-semibold ${styles.textPrimary}`}>
+                        {currentTheme === 'hacker' ? `[ ${item.title} ]` : item.title}
+                      </h4>
+                      <p className={`${styles.textMuted} text-sm`}>
+                        {currentTheme === 'hacker' ? `// ${item.desc}` : item.desc}
+                      </p>
+                    </div>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-4 p-4 bg-red-50 rounded-lg">
-                  <Shield className="text-red-600" size={24} />
-                  <div>
-                    <h4 className="font-semibold text-gray-800">Security Focused</h4>
-                    <p className="text-gray-600 text-sm">Ethical hacking & protection from attacks</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 p-4 bg-blue-50 rounded-lg">
-                  <Code className="text-blue-600" size={24} />
-                  <div>
-                    <h4 className="font-semibold text-gray-800">Full Stack Development</h4>
-                    <p className="text-gray-600 text-sm">Modern frameworks & clean code</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 p-4 bg-orange-50 rounded-lg">
-                  <Smartphone className="text-orange-600" size={24} />
-                  <div>
-                    <h4 className="font-semibold text-gray-800">Mobile Apps</h4>
-                    <p className="text-gray-600 text-sm">React Native & cross-platform development</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 p-4 bg-purple-50 rounded-lg">
-                  <div className="w-6 h-6 flex items-center justify-center bg-purple-600 rounded text-white text-xs font-bold">API</div>
-                  <div>
-                    <h4 className="font-semibold text-gray-800">Backend Systems</h4>
-                    <p className="text-gray-600 text-sm">APIs & database architecture</p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>

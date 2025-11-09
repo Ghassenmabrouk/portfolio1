@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight, Skull } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import { getThemeStyles } from '../utils/themeUtils';
 
 const Projects = () => {
+  const { currentTheme, theme } = useTheme();
+  const styles = getThemeStyles(currentTheme);
   const [currentImageIndexes, setCurrentImageIndexes] = useState<{ [key: number]: number }>({
     0: 0,
     1: 0,
@@ -156,14 +160,15 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-white">
+    <section id="projects" className={`py-20 ${styles.sectionBg} transition-colors duration-500`}>
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-            Featured Projects
+          <h2 className={`text-4xl md:text-5xl font-bold ${styles.textPrimary} mb-4`}>
+            {currentTheme === 'hacker' ? '> FEATURED_PROJECTS' : 'Featured Projects'}
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <div className="w-24 h-1 mx-auto mb-6" style={{ background: theme.colors.gradient }}></div>
+          <p className={`text-xl ${styles.textSecondary} max-w-2xl mx-auto`}>
+            {currentTheme === 'hacker' && '// '}
             A showcase of my work in web development, mobile apps, and cybersecurity
           </p>
         </div>
@@ -171,12 +176,16 @@ const Projects = () => {
         <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {projects.map((project, index) => {
             const Icon = project.icon;
-            
+
             return (
               <div
                 key={project.title}
-                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2"
-                style={{ animationDelay: `${index * 150}ms` }}
+                className={`group ${styles.cardBg} ${currentTheme === 'hacker' ? 'border-2' : 'rounded-2xl'} overflow-hidden ${styles.cardShadow} hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 ${styles.cardHoverShadow}`}
+                style={{
+                  animationDelay: `${index * 150}ms`,
+                  backgroundColor: theme.colors.cardBg,
+                  borderColor: currentTheme === 'hacker' ? theme.colors.border : 'transparent'
+                }}
               >
                 {/* Project Image */}
                 <div
