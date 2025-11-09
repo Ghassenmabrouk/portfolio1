@@ -14,12 +14,14 @@ const About = () => {
 
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Profile Image Placeholder */}
+            {/* Profile Image */}
             <div className="relative">
-              <div className="w-80 h-80 mx-auto bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl flex items-center justify-center">
-                <div className="w-72 h-72 bg-white rounded-xl flex items-center justify-center">
-                  <div className="text-6xl font-bold text-gray-300">GM</div>
-                </div>
+              <div className="w-80 h-80 mx-auto bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-2">
+                <img
+                  src="https://i.ibb.co/7trj63Hx/portfolioimage.jpg"
+                  alt="Ghazi Mefteh"
+                  className="w-full h-full object-cover rounded-xl"
+                />
               </div>
               <div className="absolute -bottom-4 -right-4 bg-orange-500 text-white p-3 rounded-full">
                 <MapPin size={24} />
@@ -34,11 +36,12 @@ const About = () => {
               </div>
 
               <p className="text-gray-700 leading-relaxed text-lg">
-                I'm a professional Web Developer from Tunisia with a strong interest in 
-                <span className="font-semibold text-blue-600"> cybersecurity</span>, 
-                <span className="font-semibold text-cyan-600"> mobile apps</span>, and 
-                <span className="font-semibold text-blue-600"> modern web technologies</span>. 
-                I build clean, efficient, and secure solutions.
+                I'm a professional Web Developer from Tunisia with a strong interest in
+                <span className="font-semibold text-blue-600"> cybersecurity</span>,
+                <span className="font-semibold text-cyan-600"> mobile apps</span>, and
+                <span className="font-semibold text-blue-600"> modern web technologies</span>.
+                I build clean, efficient, and secure solutions. You can call me
+                <span className="font-semibold text-blue-600"> Day</span> if it's hard to spell!
               </p>
 
               <p className="text-gray-700 leading-relaxed text-lg">
