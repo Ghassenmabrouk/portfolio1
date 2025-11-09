@@ -126,7 +126,7 @@ const Projects = () => {
     'Admin roles & protected routes'
   ],
   images: secureBackendImages,
-  videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
+  videoUrl: 'https://www.youtube-nocookie.com/embed/S0bOACxoVXc',
   demoUrl: 'https://infectedsouls.net'
 },
     {
@@ -441,11 +441,12 @@ const Projects = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <iframe
-              src={selectedVideo}
+              src={`${selectedVideo}?autoplay=1`}
               title="Project video"
               className="w-full h-full rounded-lg"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
+              frameBorder="0"
             />
           </div>
         </div>
