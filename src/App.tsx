@@ -1,15 +1,38 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import ThemeSelector from './components/ThemeSelector';
+import { ThemeProvider, useTheme } from './contexts/ThemeContext';
 
-function App() {
+function AppContent() {
+  const { isFirstVisit, markVisited, currentTheme, setTheme } = useTheme();
+  const [showThemeSelector, setShowThemeSelector] = useState(false);
+
+  useEffect(() => {
+    if (isFirstVisit) {
+      setShowThemeSelector(true);
+    }
+  }, [isFirstVisit]);
+
+  const handleThemeSelect = (theme: any) => {
+    setTheme(theme);
+    markVisited();
+  };
+
+  const handleCloseSelector = () => {
+    setShowThemeSelector(false);
+    if (isFirstVisit) {
+      markVisited();
+    }
+  };
+
   return (
-    <div className="min-h-screen">
-      <Header />
+    <div className="min-h-screen transition-colors duration-300">
+      <Header onOpenThemeSelector={() => setShowThemeSelector(true)} />
       <main>
         <Hero />
         <About />
@@ -17,7 +40,21 @@ function App() {
         <Projects />
         <Contact />
       </main>
+      <ThemeSelector
+        isOpen={showThemeSelector}
+        onClose={handleCloseSelector}
+        onSelectTheme={handleThemeSelect}
+        currentTheme={currentTheme}
+      />
     </div>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 
