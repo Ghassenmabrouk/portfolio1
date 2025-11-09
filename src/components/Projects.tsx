@@ -2,7 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const Projects = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndexes, setCurrentImageIndexes] = useState<{ [key: number]: number }>({
+    0: 0,
+    1: 0,
+    2: 0,
+    3: 0
+  });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<any>(null);
@@ -18,11 +23,39 @@ const Projects = () => {
     '/images/projects/tunisianrise-4.PNG'
   ];
 
+  const secureBackendImages = [
+    '/images/projects/backend-1.png',
+    '/images/projects/backend-2.png',
+    '/images/projects/backend-3.png'
+  ];
+
+  const meanStackImages = [
+    '/images/projects/meanstack-1.png',
+    '/images/projects/meanstack-2.png',
+    '/images/projects/meanstack-3.png'
+  ];
+
+  const cybersecurityImages = [
+    '/images/projects/cybersecurity-1.png',
+    '/images/projects/cybersecurity-2.png',
+    '/images/projects/cybersecurity-3.png'
+  ];
+
+  const allProjectImages = [
+    tunisianRiseImages,
+    secureBackendImages,
+    meanStackImages,
+    cybersecurityImages
+  ];
+
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) =>
-        (prevIndex + 1) % tunisianRiseImages.length
-      );
+      setCurrentImageIndexes((prev) => ({
+        0: (prev[0] + 1) % tunisianRiseImages.length,
+        1: (prev[1] + 1) % secureBackendImages.length,
+        2: (prev[2] + 1) % meanStackImages.length,
+        3: (prev[3] + 1) % cybersecurityImages.length
+      }));
     }, 5000);
 
     return () => clearInterval(interval);
@@ -74,7 +107,7 @@ const Projects = () => {
       description: 'A robust Express.js backend system featuring a comment system with advanced security measures and efficient data management.',
       technologies: ['Express.js', 'Node.js', 'Security Middleware', 'API Design'],
       features: ['Profanity Filtering', 'IP-based Rate Limiting', 'CRUD Operations', 'Security Hardening'],
-      image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=500',
+      images: secureBackendImages,
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       demoUrl: '#'
     },
@@ -86,7 +119,7 @@ const Projects = () => {
       description: 'Full-stack web application deployed on Hostinger VPS with enhanced security configurations and optimized performance.',
       technologies: ['MongoDB', 'Express.js', 'Angular', 'Node.js', 'VPS Deployment'],
       features: ['Full-Stack Architecture', 'VPS Deployment', 'Enhanced Security', 'Performance Optimization'],
-      image: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=500',
+      images: meanStackImages,
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       demoUrl: '#'
     },
@@ -98,7 +131,7 @@ const Projects = () => {
       description: 'Virtual environments designed for penetration testing and network defense training using industry-standard tools.',
       technologies: ['GNS3', 'pfSense', 'VMware', 'Ubuntu', 'Kali Linux'],
       features: ['Virtual Lab Setup', 'Penetration Testing', 'Network Defense', 'Security Training'],
-      image: 'https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=500',
+      images: cybersecurityImages,
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       demoUrl: '#'
     }
@@ -133,8 +166,8 @@ const Projects = () => {
                   onClick={() => {
                     if (project.images) {
                       setSelectedProject(project);
-                      setModalImageIndex(currentImageIndex);
-                      setSelectedImage(project.images[currentImageIndex]);
+                      setModalImageIndex(currentImageIndexes[index]);
+                      setSelectedImage(project.images[currentImageIndexes[index]]);
                       setShowSwipeHint(true);
                     } else if (project.image) {
                       setSelectedImage(project.image);
@@ -145,17 +178,17 @@ const Projects = () => {
                   {project.images ? (
                     <div className="relative w-full h-full">
                       <img
-                        src={project.images[currentImageIndex]}
-                        alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                        src={project.images[currentImageIndexes[index]]}
+                        alt={`${project.title} screenshot ${currentImageIndexes[index] + 1}`}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                       {/* Image indicators */}
                       <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-1">
-                        {project.images.map((_, index) => (
+                        {project.images.map((_, imgIndex) => (
                           <div
-                            key={index}
+                            key={imgIndex}
                             className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                              index === currentImageIndex
+                              imgIndex === currentImageIndexes[index]
                                 ? 'bg-white'
                                 : 'bg-white/50'
                             }`}
