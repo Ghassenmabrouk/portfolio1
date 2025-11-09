@@ -106,18 +106,29 @@ const Projects = () => {
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       demoUrl: '#'
     },
-    {
-      title: 'Secure Backend System',
-      category: 'Backend Development',
-      icon: Shield,
-      color: 'from-green-500 to-emerald-500',
-      description: 'A robust Express.js backend system featuring a comment system with advanced security measures and efficient data management.',
-      technologies: ['Express.js', 'Node.js', 'Security Middleware', 'API Design'],
-      features: ['Profanity Filtering', 'IP-based Rate Limiting', 'CRUD Operations', 'Security Hardening'],
-      images: secureBackendImages,
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-      demoUrl: '#'
-    },
+ {
+  title: 'InfectedSouls',
+  category: 'Gaming Community Forum',
+  icon: Skull,
+  color: 'from-green-500 to-emerald-600',
+  description: 'InfectedSouls is a gaming community forum (infectedsouls.net) built with a React frontend and a Node/Express + MongoDB backend. It includes user registration/login, email verification (via a Google app / Gmail API or Google Sign-In), posts & comments, moderation tools, and security hardening.',
+  technologies: ['React', 'Express.js', 'Node.js', 'MongoDB', 'Mongoose', 'Google OAuth / Gmail API', 'JWT', 'Nodemailer'],
+  features: [
+    'React SPA frontend',
+    'Express + Node.js API',
+    'MongoDB (Mongoose) persistent storage',
+    'Email verification using Google (OAuth2 + Gmail API)',
+    'User authentication (JWT or sessions)',
+    'Commenting & CRUD for posts/comments',
+    'Profanity filtering + moderation tools',
+    'IP-based rate limiting and request throttling',
+    'Security middleware (helmet, CORS, input validation)',
+    'Admin roles & protected routes'
+  ],
+  images: [], // fill with real screenshots paths or asset imports
+  videoUrl: 'https://youtu.be/S0bOACxoVXc', // remove demo video unless you have one
+  demoUrl: 'https://infectedsouls.net'
+},
     {
       title: 'MEAN Stack Application',
       category: 'Full-Stack Web App',
