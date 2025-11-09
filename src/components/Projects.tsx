@@ -40,10 +40,14 @@ const Projects = () => {
     '/images/projects/inf10.PNG'
   ];
 
-  const meanStackImages = [
-    '/images/projects/meanstack-1.png',
-    '/images/projects/meanstack-2.png',
-    '/images/projects/meanstack-3.png'
+  const infectedSoulsImages = [
+    '/images/projects/adm1.PNG',
+    '/images/projects/adm2.PNG',
+     '/images/projects/adm3.PNG',
+    '/images/projects/adm4.PNG',
+     '/images/projects/adm5.PNG',
+    '/images/projects/adm6.PNG',
+     '/images/projects/adm7.PNG'
   ];
 
   const cybersecurityImages = [
@@ -124,7 +128,7 @@ const Projects = () => {
     {
       title: 'Tunisian Rise',
       category: 'Web App',
-      icon: Smartphone,
+      icon: Globe,
       color: 'from-blue-500 to-cyan-500',
       description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
       technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
@@ -134,17 +138,24 @@ const Projects = () => {
       demoUrl: '#'
     },
     {
-      title: 'MEAN Stack Application',
-      category: 'Full-Stack Web App',
-      icon: Globe,
-      color: 'from-purple-500 to-violet-500',
-      description: 'Full-stack web application deployed on Hostinger VPS with enhanced security configurations and optimized performance.',
-      technologies: ['MongoDB', 'Express.js', 'Angular', 'Node.js', 'VPS Deployment'],
-      features: ['Full-Stack Architecture', 'VPS Deployment', 'Enhanced Security', 'Performance Optimization'],
-      images: meanStackImages,
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-      demoUrl: '#'
-    },
+  title: 'Infected Souls Admin Test Portal',
+  category: 'Admin Test Platform',
+  icon: Globe, // you can change this to a more fitting icon if you want
+  color: 'from-red-500 to-orange-500',
+  description: 'React + Firebase portal where players take admin tests and high-grade admins review and approve or reject them. Secure Gmail-only login and Firestore-backed test management.',
+  technologies: ['React', 'Firebase Auth', 'Firestore', 'JavaScript', 'Responsive Design'],
+  features: [
+    'Player Admin Test Submission',
+    'High-Grade Admin Review Panel',
+    'Gmail-Only Login',
+    'Firestore Data Management',
+    'Role-Based Access Control'
+  ],
+  images: infectedSoulsImages, // replace with your actual imported image array
+  videoUrl: Null, // replace with your portal demo video if you have one
+  demoUrl: 'https://admintest.infectedsouls.net/'
+},
+
     {
       title: 'Cybersecurity Labs',
       category: 'Security Research',
