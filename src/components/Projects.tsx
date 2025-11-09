@@ -111,7 +111,7 @@ const Projects = () => {
   category: 'Gaming Community Forum',
   icon: Skull,
   color: 'from-green-500 to-emerald-600',
-  description: 'InfectedSouls is a gaming community forum (infectedsouls.net) built with a React frontend and a Node/Express + MongoDB backend. It includes user registration/login, email verification (via a Google app / Gmail API or Google Sign-In), posts & comments, moderation tools, and security hardening.',
+  description: 'InfectedSouls is a gaming community forum (infectedsouls.net) built with a React frontend and a Node/Express + MongoDB backend. It includes user registration/login, email verification (via a Google app / Gmail API), posts & comments, moderation tools, and security hardening.',
   technologies: ['React', 'Express.js', 'Node.js', 'MongoDB', 'Mongoose', 'Google OAuth / Gmail API', 'JWT', 'Nodemailer'],
   features: [
     'React SPA frontend',
