@@ -40,8 +40,7 @@ const About = () => {
                 <span className="font-semibold text-blue-600"> cybersecurity</span>,
                 <span className="font-semibold text-cyan-600"> mobile apps</span>, and
                 <span className="font-semibold text-blue-600"> modern web technologies</span>.
-                I build clean, efficient, and secure solutions. You can call me
-                <span className="font-semibold text-blue-600"> Day</span> if it's hard to spell!
+                I build clean, efficient, and secure solutions.
               </p>
 
               <p className="text-gray-700 leading-relaxed text-lg">
