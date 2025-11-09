@@ -74,18 +74,18 @@ export const themes: Record<ThemeType, Theme> = {
     colors: {
       primary: '#10b981',
       secondary: '#059669',
-      accent: '#34d399',
-      background: '#000000',
-      surface: '#0a0a0a',
-      text: '#00ff00',
-      textSecondary: '#4ade80',
+      accent: '#22d3ee',
+      background: '#0a0a0a',
+      surface: '#141414',
+      text: '#e0e0e0',
+      textSecondary: '#a0a0a0',
       border: '#10b981',
-      cardBg: '#0f0f0f',
-      gradient: 'linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #06b6d4 100%)'
+      cardBg: '#1a1a1a',
+      gradient: 'linear-gradient(135deg, #10b981 0%, #14b8a6 50%, #22d3ee 100%)'
     },
     fontFamily: "'Fira Code', monospace",
-    buttonStyle: 'rounded-none border-2',
-    cardStyle: 'rounded-none border-2 shadow-[0_0_15px_rgba(16,185,129,0.3)]',
-    headerStyle: 'bg-black/90 backdrop-blur-sm border-b-2 border-green-500'
+    buttonStyle: 'rounded-md border-2',
+    cardStyle: 'rounded-md border shadow-[0_0_20px_rgba(16,185,129,0.15)]',
+    headerStyle: 'bg-black/95 backdrop-blur-md border-b border-green-500/30'
   }
 };

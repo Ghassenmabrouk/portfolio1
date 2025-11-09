@@ -48,14 +48,14 @@ const Hero = () => {
   };
 
   const getDescriptionColor = () => {
-    if (currentTheme === 'hacker') return 'text-green-500/80';
+    if (currentTheme === 'hacker') return 'text-gray-400';
     if (currentTheme === 'developer') return 'text-slate-400';
     return 'text-gray-500';
   };
 
   const getPrimaryButtonStyle = () => {
     if (currentTheme === 'hacker') {
-      return 'px-8 py-4 bg-green-500 text-black font-bold border-2 border-green-400 shadow-[0_0_20px_rgba(16,185,129,0.5)] hover:shadow-[0_0_30px_rgba(16,185,129,0.8)] transition-all duration-300';
+      return 'px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-black font-bold hover:from-green-400 hover:to-emerald-500 hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] transform hover:-translate-y-1 hover:scale-105 transition-all duration-300 rounded-md border border-green-400/50';
     }
     if (currentTheme === 'developer') {
       return 'px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-lg font-semibold hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300';
@@ -65,7 +65,7 @@ const Hero = () => {
 
   const getSecondaryButtonStyle = () => {
     if (currentTheme === 'hacker') {
-      return 'px-8 py-4 border-2 border-green-500 text-green-400 font-bold hover:bg-green-500 hover:text-black transition-all duration-300';
+      return 'px-8 py-4 border border-green-500/50 text-gray-300 font-semibold hover:bg-green-500/10 hover:border-green-400 hover:text-green-400 hover:shadow-[0_0_20px_rgba(16,185,129,0.2)] transition-all duration-300 rounded-md';
     }
     if (currentTheme === 'developer') {
       return 'px-8 py-4 border-2 border-cyan-500 text-cyan-400 rounded-lg font-semibold hover:bg-cyan-500 hover:text-slate-900 transition-all duration-300';
@@ -75,7 +75,7 @@ const Hero = () => {
 
   const getSocialIconStyle = () => {
     if (currentTheme === 'hacker') {
-      return 'p-3 bg-black border-2 border-green-500 shadow-[0_0_10px_rgba(16,185,129,0.3)] hover:shadow-[0_0_20px_rgba(16,185,129,0.6)] transform hover:-translate-y-1 transition-all duration-300 text-green-400 hover:text-green-300';
+      return 'p-3 bg-gradient-to-br from-gray-900 to-black border border-green-500/30 rounded-md shadow-[0_0_15px_rgba(16,185,129,0.2)] hover:shadow-[0_0_25px_rgba(16,185,129,0.4)] hover:border-green-400/50 transform hover:-translate-y-1 hover:scale-110 transition-all duration-300 text-gray-400 hover:text-green-400';
     }
     if (currentTheme === 'developer') {
       return 'p-3 bg-slate-800 rounded-lg shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 text-cyan-400 hover:text-cyan-300';
@@ -84,7 +84,7 @@ const Hero = () => {
   };
 
   const getScrollIndicatorColor = () => {
-    if (currentTheme === 'hacker') return 'text-green-400 hover:text-green-300';
+    if (currentTheme === 'hacker') return 'text-gray-500 hover:text-green-400';
     if (currentTheme === 'developer') return 'text-cyan-400 hover:text-cyan-300';
     return 'text-gray-400 hover:text-blue-600';
   };
