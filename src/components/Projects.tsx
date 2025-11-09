@@ -125,7 +125,7 @@ const Projects = () => {
     'Security middleware (helmet, CORS, input validation)',
     'Admin roles & protected routes'
   ],
-  images: [], // fill with real screenshots paths or asset imports
+  images: secureBackendImages, // fill with real screenshots paths or asset imports
   videoUrl: 'https://youtu.be/S0bOACxoVXc', // remove demo video unless you have one
   demoUrl: 'https://infectedsouls.net'
 },
