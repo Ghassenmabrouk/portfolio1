@@ -24,9 +24,16 @@ const Projects = () => {
   ];
 
   const secureBackendImages = [
-    '/images/projects/backend-1.png',
-    '/images/projects/backend-2.png',
-    '/images/projects/backend-3.png'
+    '/images/projects/inf1.PNG',
+    '/images/projects/inf2.PNG',
+     '/images/projects/inf3.PNG',
+    '/images/projects/inf4.PNG',
+     '/images/projects/inf5.PNG',
+    '/images/projects/inf6.PNG',
+     '/images/projects/inf7.PNG',
+    '/images/projects/inf8.PNG',
+     '/images/projects/inf9.PNG',
+    '/images/projects/inf10.PNG'
   ];
 
   const meanStackImages = [
