@@ -49,8 +49,8 @@ const Projects = () => {
   ];
 
   const allProjectImages = [
-    tunisianRiseImages,
     secureBackendImages,
+    tunisianRiseImages,
     meanStackImages,
     cybersecurityImages
   ];
@@ -58,8 +58,8 @@ const Projects = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndexes((prev) => ({
-        0: (prev[0] + 1) % tunisianRiseImages.length,
-        1: (prev[1] + 1) % secureBackendImages.length,
+        0: (prev[0] + 1) % secureBackendImages.length,
+        1: (prev[1] + 1) % tunisianRiseImages.length,
         2: (prev[2] + 1) % meanStackImages.length,
         3: (prev[3] + 1) % cybersecurityImages.length
       }));
@@ -94,18 +94,6 @@ const Projects = () => {
   }, [selectedProject, selectedImage, modalImageIndex]);
 
   const projects = [
-    {
-      title: 'Tunisian Rise',
-      category: 'Web App',
-      icon: Smartphone,
-      color: 'from-blue-500 to-cyan-500',
-      description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
-      technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
-      features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
-      images: tunisianRiseImages,
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-      demoUrl: '#'
-    },
  {
   title: 'InfectedSouls',
   category: 'Gaming Community Forum',
@@ -129,6 +117,18 @@ const Projects = () => {
   videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
   demoUrl: 'https://infectedsouls.net'
 },
+    {
+      title: 'Tunisian Rise',
+      category: 'Web App',
+      icon: Smartphone,
+      color: 'from-blue-500 to-cyan-500',
+      description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
+      technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
+      features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
+      images: tunisianRiseImages,
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      demoUrl: '#'
+    },
     {
       title: 'MEAN Stack Application',
       category: 'Full-Stack Web App',
