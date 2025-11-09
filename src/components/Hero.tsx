@@ -12,9 +12,12 @@ const Hero = () => {
         <div className="text-center">
           {/* Main Content */}
           <div className="animate-fade-in">
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-800 bg-clip-text text-transparent">
+            <h1 className="text-5xl md:text-7xl font-bold mb-2 bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-800 bg-clip-text text-transparent">
               Ghassen Mabrouk
             </h1>
+            <p className="text-lg md:text-xl text-gray-500 mb-6 italic">
+              You can call me Day if it's hard to spell!
+            </p>
             <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-2xl mx-auto">
               Web Developer & Cybersecurity Enthusiast from Tunisia
             </p>
