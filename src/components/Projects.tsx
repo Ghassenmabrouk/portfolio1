@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, Smartphone, Shield, Globe, Database } from 'lucide-react';
+import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X } from 'lucide-react';
 
 const Projects = () => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
   
   const tunisianRiseImages = [
     '/images/projects/tunisianrise-1.PNG',
@@ -28,10 +30,11 @@ const Projects = () => {
       icon: Globe,
       color: 'from-blue-500 to-cyan-500',
       description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
-      technologies: ['React', 'Web App', 'Community Platform', 'Development Projects'],
       technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
       features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
-      images: tunisianRiseImages
+      images: tunisianRiseImages,
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      demoUrl: '#'
     },
     {
       title: 'Secure Backend System',
@@ -41,7 +44,9 @@ const Projects = () => {
       description: 'A robust Express.js backend system featuring a comment system with advanced security measures and efficient data management.',
       technologies: ['Express.js', 'Node.js', 'Security Middleware', 'API Design'],
       features: ['Profanity Filtering', 'IP-based Rate Limiting', 'CRUD Operations', 'Security Hardening'],
-      image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=500'
+      image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=500',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      demoUrl: '#'
     },
     {
       title: 'MEAN Stack Application',
@@ -51,7 +56,9 @@ const Projects = () => {
       description: 'Full-stack web application deployed on Hostinger VPS with enhanced security configurations and optimized performance.',
       technologies: ['MongoDB', 'Express.js', 'Angular', 'Node.js', 'VPS Deployment'],
       features: ['Full-Stack Architecture', 'VPS Deployment', 'Enhanced Security', 'Performance Optimization'],
-      image: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=500'
+      image: 'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=500',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      demoUrl: '#'
     },
     {
       title: 'Cybersecurity Labs',
@@ -61,7 +68,9 @@ const Projects = () => {
       description: 'Virtual environments designed for penetration testing and network defense training using industry-standard tools.',
       technologies: ['GNS3', 'pfSense', 'VMware', 'Ubuntu', 'Kali Linux'],
       features: ['Virtual Lab Setup', 'Penetration Testing', 'Network Defense', 'Security Training'],
-      image: 'https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=500'
+      image: 'https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=500',
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      demoUrl: '#'
     }
   ];
 
@@ -89,7 +98,16 @@ const Projects = () => {
                 style={{ animationDelay: `${index * 150}ms` }}
               >
                 {/* Project Image */}
-                <div className="relative overflow-hidden h-48">
+                <div
+                  className="relative overflow-hidden h-48 cursor-pointer"
+                  onClick={() => {
+                    if (project.images) {
+                      setSelectedImage(project.images[currentImageIndex]);
+                    } else if (project.image) {
+                      setSelectedImage(project.image);
+                    }
+                  }}
+                >
                   {project.images ? (
                     <div className="relative w-full h-full">
                       <img
@@ -103,8 +121,8 @@ const Projects = () => {
                           <div
                             key={index}
                             className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                              index === currentImageIndex 
-                                ? 'bg-white' 
+                              index === currentImageIndex
+                                ? 'bg-white'
                                 : 'bg-white/50'
                             }`}
                           />
@@ -171,14 +189,22 @@ const Projects = () => {
 
                   {/* Project Links */}
                   <div className="flex gap-4 pt-4 border-t">
-                    <button className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-300">
+                    <button
+                      onClick={() => setSelectedVideo(project.videoUrl)}
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-300"
+                    >
                       <ExternalLink size={16} />
                       <span className="text-sm font-medium">Video</span>
                     </button>
-                    <button className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300">
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300"
+                    >
                       <ExternalLink size={16} />
                       <span className="text-sm font-medium">View</span>
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -198,6 +224,54 @@ const Projects = () => {
           </a>
         </div>
       </div>
+
+      {/* Image Modal */}
+      {selectedImage && (
+        <div
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <button
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors duration-300"
+          >
+            <X size={24} />
+          </button>
+          <img
+            src={selectedImage}
+            alt="Project preview"
+            className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
+      {/* Video Modal */}
+      {selectedVideo && (
+        <div
+          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4"
+          onClick={() => setSelectedVideo(null)}
+        >
+          <button
+            onClick={() => setSelectedVideo(null)}
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors duration-300 z-10"
+          >
+            <X size={24} />
+          </button>
+          <div
+            className="w-full max-w-5xl aspect-video"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <iframe
+              src={selectedVideo}
+              title="Project video"
+              className="w-full h-full rounded-lg"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 };
