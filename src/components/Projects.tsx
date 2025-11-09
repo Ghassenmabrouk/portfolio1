@@ -106,7 +106,7 @@ const Projects = () => {
     'Express + Node.js API',
     'MongoDB (Mongoose) persistent storage',
     'Email verification using Google (OAuth2 + Gmail API)',
-    'User authentication (JWT or sessions)',
+    'User authentication (JWT)',
     'Commenting & CRUD for posts/comments',
     'Profanity filtering + moderation tools',
     'IP-based rate limiting and request throttling',
