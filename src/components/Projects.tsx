@@ -126,7 +126,7 @@ const Projects = () => {
     'Admin roles & protected routes'
   ],
   images: secureBackendImages,
-  videoUrl: 'https://www.youtube-nocookie.com/embed/S0bOACxoVXc',
+  videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
   demoUrl: 'https://infectedsouls.net'
 },
     {
