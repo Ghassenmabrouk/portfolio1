@@ -57,7 +57,7 @@ const Projects = () => {
     {
       title: 'Tunisian Rise',
       category: 'Web App',
-      icon: Globe,
+      icon: Smartphone,
       color: 'from-blue-500 to-cyan-500',
       description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
       technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
