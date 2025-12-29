@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight, Skull } from 'lucide-react';
+import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight, Skull, Car, Package, Users, Brain } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { getThemeStyles } from '../utils/themeUtils';
 
@@ -107,65 +107,103 @@ const Projects = () => {
   category: 'Gaming Community Forum',
   icon: Skull,
   color: 'from-green-500 to-emerald-600',
-  description: 'InfectedSouls is a gaming community forum (infectedsouls.net) built with a React frontend and a Node/Express + MongoDB backend. It includes user registration/login, email verification (via a Google app / Gmail API), posts & comments, moderation tools, and security hardening.',
-  technologies: ['React', 'Express.js', 'Node.js', 'MongoDB', 'Mongoose', 'Google OAuth / Gmail API', 'JWT', 'Nodemailer'],
+  description: 'Full-stack gaming forum with secure authentication, real-time commenting, moderation tools, and role-based admin system. Users can register, verify via Gmail OAuth, post, comment, and participate in a secure community.',
+  technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Gmail API', 'Nodemailer'],
   features: [
-    'React SPA frontend',
-    'Express + Node.js API',
-    'MongoDB (Mongoose) persistent storage',
-    'Email verification using Google (OAuth2 + Gmail API)',
-    'User authentication (JWT)',
-    'Commenting & CRUD for posts/comments',
-    'Profanity filtering + moderation tools',
-    'IP-based rate limiting and request throttling',
-    'Security middleware (helmet, CORS, input validation)',
-    'Admin roles & protected routes'
+    'SPA frontend with responsive design',
+    'Email verification & secure login',
+    'Admin roles & moderation tools',
+    'Profanity filtering',
+    'Rate limiting',
+    'Security middleware',
+    'Real-time comments and posts'
   ],
   images: secureBackendImages,
   videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
   demoUrl: 'https://infectedsouls.net'
 },
     {
-      title: 'Tunisian Rise',
-      category: 'Web App',
-      icon: Globe,
-      color: 'from-blue-500 to-cyan-500',
-      description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
-      technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB', 'Web App'],
-      features: ['Tunisian Diaspora', 'Community Connection', 'Local Initiatives', 'Innovation Hub'],
-      images: tunisianRiseImages,
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  title: 'InfectedSouls Admin Test Portal',
+  category: 'Admin Test Platform',
+  icon: Shield,
+  color: 'from-orange-500 to-red-600',
+  description: 'Admin test platform for CS 1.6 Zombie Escape server. High-grade admins review and approve candidates via Gmail-only login.',
+  technologies: ['React', 'Firebase Auth', 'Firestore', 'JavaScript'],
+  features: [
+    'Player Admin Test Submission',
+    'Admin Review Panel',
+    'Role-Based Access Control',
+    'Secure Gmail-only login',
+    'Firestore-backed data management'
+  ],
+  images: infectedSoulsImages,
+  videoUrl: null,
+  demoUrl: 'https://admintest.infectedsouls.net/'
+},
+    {
+      title: 'Loxurya',
+      category: 'Luxury Car Rental Platform',
+      icon: Car,
+      color: 'from-yellow-500 to-orange-500',
+      description: 'Full-feature luxury car rental platform with web + mobile apps. Features booking, dashboards, premium services, and luxury destinations.',
+      technologies: ['React', 'React Native', 'Node.js', 'Express.js', 'Firebase', 'MongoDB'],
+      features: [
+        'Fleet & booking management system',
+        'Premium service descriptions & concierge',
+        'Dashboard for admins and users',
+        'Multi-destination showcase',
+        'Mobile app with full booking functionality'
+      ],
+      comingSoon: true,
       demoUrl: '#'
     },
     {
-  title: 'Infected Souls Admin Test Portal',
-  category: 'Admin Test Platform',
-  icon: Globe, // you can change this to a more fitting icon if you want
-  color: 'from-red-500 to-orange-500',
-  description: 'React + Firebase portal where players take admin tests and high-grade admins review and approve or reject them. Secure Gmail-only login and Firestore-backed test management.',
-  technologies: ['React', 'Firebase Auth', 'Firestore', 'JavaScript', 'Responsive Design'],
-  features: [
-    'Player Admin Test Submission',
-    'High-Grade Admin Review Panel',
-    'Gmail-Only Login',
-    'Firestore Data Management',
-    'Role-Based Access Control'
-  ],
-  images: infectedSoulsImages, // replace with your actual imported image array
-  videoUrl: null, // replace with your portal demo video if you have one
-  demoUrl: 'https://admintest.infectedsouls.net/'
-},
-
+      title: 'BMC & BMC CLUB',
+      category: 'Industrial Parts Platform',
+      icon: Package,
+      color: 'from-slate-600 to-slate-800',
+      description: 'Corporate platform offering vehicle parts, tutorials, and expert support. Includes B2B and B2C divisions, performance parts, and commercial solutions.',
+      technologies: ['React', 'Node.js', 'Firebase', 'MongoDB'],
+      features: [
+        'Product catalog & specialized divisions',
+        'Tutorials and video guides',
+        'AI-powered parts matching system',
+        'Admin dashboard for inventory',
+        'Corporate branding & responsive UI'
+      ],
+      comingSoon: true,
+      demoUrl: '#'
+    },
     {
-      title: 'Cybersecurity Labs',
-      category: 'Security Research',
-      icon: Database,
-      color: 'from-red-500 to-pink-500',
-      description: 'Virtual environments designed for penetration testing and network defense training using industry-standard tools.',
-      technologies: ['GNS3', 'pfSense', 'VMware', 'Ubuntu', 'Kali Linux'],
-      features: ['Virtual Lab Setup', 'Penetration Testing', 'Network Defense', 'Security Training'],
-      images: cybersecurityImages,
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      title: 'United Business Community (UBC)',
+      category: 'Global Agency Platform',
+      icon: Users,
+      color: 'from-blue-600 to-cyan-600',
+      description: 'Global agency platform connecting companies, businesspeople, and government institutions. Includes enterprise dashboards, consultation tools, and corporate collaboration modules.',
+      technologies: ['React', 'Node.js', 'Firebase'],
+      features: [
+        'Corporate dashboards & management tools',
+        'Consultation request system',
+        'Multi-region support (Vienna, Brussels, Geneva, Tunisia)',
+        'Project & investment tracking',
+        'Fully responsive design'
+      ],
+      comingSoon: true,
+      demoUrl: '#'
+    },
+    {
+      title: 'Face Recognition AI',
+      category: 'AI / Machine Learning',
+      icon: Brain,
+      color: 'from-purple-600 to-pink-600',
+      description: 'AI-powered face recognition system with real-time identification. Can be integrated with web or mobile apps for secure authentication or security systems.',
+      technologies: ['TensorFlow', 'PyTorch', 'OpenCV', 'Python'],
+      features: [
+        'Real-time face detection & recognition',
+        'Secure data handling',
+        'Web/mobile integration possible',
+        'Machine learning algorithms'
+      ],
       demoUrl: '#'
     }
   ];
@@ -213,7 +251,14 @@ const Projects = () => {
                     }
                   }}
                 >
-                  {project.images ? (
+                  {project.comingSoon ? (
+                    <div className={`w-full h-full bg-gradient-to-br ${project.color} flex items-center justify-center`}>
+                      <div className="text-center text-white">
+                        <Icon size={48} className="mx-auto mb-3 opacity-80" />
+                        <p className="text-xl font-bold">Coming Soon</p>
+                      </div>
+                    </div>
+                  ) : project.images ? (
                     <div className="relative w-full h-full">
                       <img
                         src={project.images[currentImageIndexes[index]]}
@@ -245,6 +290,11 @@ const Projects = () => {
                   <div className={`absolute top-4 left-4 p-2 rounded-lg bg-gradient-to-r ${project.color} text-white`}>
                     <Icon size={20} />
                   </div>
+                  {project.comingSoon && (
+                    <div className="absolute top-4 right-4 px-3 py-1 bg-yellow-500 text-black text-xs font-bold rounded-full">
+                      COMING SOON
+                    </div>
+                  )}
                 </div>
 
                 {/* Project Content */}
@@ -294,22 +344,31 @@ const Projects = () => {
 
                   {/* Project Links */}
                   <div className="flex gap-4 pt-4 border-t">
-                    <button
-                      onClick={() => setSelectedVideo(project.videoUrl)}
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-300"
-                    >
-                      <ExternalLink size={16} />
-                      <span className="text-sm font-medium">Video</span>
-                    </button>
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300"
-                    >
-                      <ExternalLink size={16} />
-                      <span className="text-sm font-medium">View</span>
-                    </a>
+                    {!project.comingSoon && project.videoUrl && (
+                      <button
+                        onClick={() => setSelectedVideo(project.videoUrl)}
+                        className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors duration-300"
+                      >
+                        <ExternalLink size={16} />
+                        <span className="text-sm font-medium">Video</span>
+                      </button>
+                    )}
+                    {!project.comingSoon && project.demoUrl !== '#' && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-300"
+                      >
+                        <ExternalLink size={16} />
+                        <span className="text-sm font-medium">View Live</span>
+                      </a>
+                    )}
+                    {project.comingSoon && (
+                      <div className="flex items-center gap-2 px-4 py-2 bg-yellow-100 text-yellow-800 rounded-lg font-medium">
+                        <span className="text-sm">In Development</span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

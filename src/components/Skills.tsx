@@ -32,6 +32,11 @@ const Skills = () => {
       title: 'Security & Pentesting',
       icon: Server,
       skills: ['DDoS Protection', 'Brute Force Prevention', 'SQL Injection Prevention', 'Kali Linux', 'Ubuntu']
+    },
+    {
+      title: 'AI / Machine Learning',
+      icon: Code,
+      skills: ['Face Recognition', 'Computer Vision', 'TensorFlow', 'PyTorch']
     }
   ];
 

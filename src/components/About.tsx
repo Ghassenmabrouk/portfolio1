@@ -55,27 +55,20 @@ const About = () => {
 
               <p className={`${styles.textSecondary} leading-relaxed text-lg`}>
                 {currentTheme === 'hacker' && '// '}
-                I'm a professional Web Developer from Tunisia with a strong interest in
+                I'm a professional Full-Stack Developer with strong expertise in
                 <span className="font-semibold" style={{ color: theme.colors.accent }}> cybersecurity</span>,
                 <span className="font-semibold" style={{ color: theme.colors.primary }}> mobile apps</span>, and
                 <span className="font-semibold" style={{ color: theme.colors.accent }}> modern web technologies</span>.
-                I build clean, efficient, and secure solutions.
-              </p>
-
-              <p className={`${styles.textSecondary} leading-relaxed text-lg`}>
-                {currentTheme === 'hacker' && '// '}
-                My journey spans from frontend frameworks like Angular and React to backend
-                technologies with Node.js and Express.js. I also dive deep into cybersecurity
-                practices, conducting penetration testing and building secure network infrastructures.
+                I design and build solutions that are efficient, secure, and user-friendly, from corporate platforms to gaming communities.
               </p>
 
               <div className="grid grid-cols-1 gap-4 mt-8">
                 {[
                   { icon: <div className="w-3 h-3 rounded-full" style={{ backgroundColor: theme.colors.accent }}></div>, title: 'Problem Solver', desc: 'Analytical thinking and creative solutions' },
-                  { icon: <Shield size={24} style={{ color: theme.colors.accent }} />, title: 'Security Focused', desc: 'Ethical hacking & protection from attacks' },
-                  { icon: <Code size={24} style={{ color: theme.colors.primary }} />, title: 'Full Stack Development', desc: 'Modern frameworks & clean code' },
-                  { icon: <Smartphone size={24} style={{ color: theme.colors.accent }} />, title: 'Mobile Apps', desc: 'React Native & cross-platform development' },
-                  { icon: <div className="w-6 h-6 flex items-center justify-center rounded text-white text-xs font-bold" style={{ backgroundColor: theme.colors.secondary }}>API</div>, title: 'Backend Systems', desc: 'APIs & database architecture' }
+                  { icon: <Shield size={24} style={{ color: theme.colors.accent }} />, title: 'Security-Focused', desc: 'Ethical hacking, penetration testing, secure coding' },
+                  { icon: <Code size={24} style={{ color: theme.colors.primary }} />, title: 'Full-Stack Development', desc: 'React, Angular, Node.js, Express.js, MongoDB, Firebase' },
+                  { icon: <Smartphone size={24} style={{ color: theme.colors.accent }} />, title: 'Mobile Apps', desc: 'React Native, Expo, cross-platform solutions' },
+                  { icon: <div className="w-6 h-6 flex items-center justify-center rounded text-white text-xs font-bold" style={{ backgroundColor: theme.colors.secondary }}>AI</div>, title: 'AI & Computer Vision', desc: 'Face recognition and machine learning projects' }
                 ].map((item, idx) => (
                   <div
                     key={idx}

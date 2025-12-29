@@ -111,12 +111,12 @@ const Hero = () => {
               {currentTheme === 'hacker' ? '// You can call me Day if it\'s hard to spell!' : 'You can call me Day if it\'s hard to spell!'}
             </p>
             <p className={`text-xl md:text-2xl ${getTextColor()} mb-8 max-w-2xl mx-auto`}>
-              {formatText('Web Developer & Cybersecurity Enthusiast from Tunisia')}
+              {formatText('Full-Stack Web Developer & Cybersecurity Enthusiast from Tunisia')}
             </p>
             <p className={`text-lg ${getDescriptionColor()} mb-12 max-w-xl mx-auto leading-relaxed`}>
               {currentTheme === 'hacker'
-                ? '// Building clean, efficient, and secure digital solutions with modern web technologies'
-                : 'Building clean, efficient, and secure digital solutions with modern web technologies'}
+                ? '// Building modern, efficient, and secure digital solutions for web, mobile, gaming, and AI applications.'
+                : 'Building modern, efficient, and secure digital solutions for web, mobile, gaming, and AI applications.'}
             </p>
           </div>
 
