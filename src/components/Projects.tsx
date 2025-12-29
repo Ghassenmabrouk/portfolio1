@@ -9,7 +9,8 @@ const Projects = () => {
   const [currentImageIndexes, setCurrentImageIndexes] = useState<{ [key: number]: number }>({
     0: 0,
     1: 0,
-    2: 0
+    2: 0,
+    3: 0
   });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -29,30 +30,38 @@ const Projects = () => {
   const secureBackendImages = [
     '/images/projects/inf1.PNG',
     '/images/projects/inf2.PNG',
-     '/images/projects/inf3.PNG',
+    '/images/projects/inf3.PNG',
     '/images/projects/inf4.PNG',
-     '/images/projects/inf5.PNG',
+    '/images/projects/inf5.PNG',
     '/images/projects/inf6.PNG',
-     '/images/projects/inf7.PNG',
+    '/images/projects/inf7.PNG',
     '/images/projects/inf8.PNG',
-     '/images/projects/inf9.PNG',
+    '/images/projects/inf9.PNG',
     '/images/projects/inf10.PNG'
   ];
 
   const infectedSoulsImages = [
     '/images/projects/adm1.PNG',
     '/images/projects/adm2.PNG',
-     '/images/projects/adm3.PNG',
+    '/images/projects/adm3.PNG',
     '/images/projects/adm4.PNG',
-     '/images/projects/adm5.PNG',
+    '/images/projects/adm5.PNG',
     '/images/projects/adm6.PNG',
-     '/images/projects/adm7.PNG'
+    '/images/projects/adm7.PNG'
+  ];
+
+  const ubcImages = [
+    '/images/projects/ubc1.png',
+    '/images/projects/ubc2.png',
+    '/images/projects/ubc3.png',
+    '/images/projects/ubc4.png'
   ];
 
   const allProjectImages = [
     secureBackendImages,
     infectedSoulsImages,
-    tunisianRiseImages
+    tunisianRiseImages,
+    ubcImages
   ];
 
   useEffect(() => {
@@ -60,7 +69,8 @@ const Projects = () => {
       setCurrentImageIndexes((prev) => ({
         0: (prev[0] + 1) % secureBackendImages.length,
         1: (prev[1] + 1) % infectedSoulsImages.length,
-        2: (prev[2] + 1) % tunisianRiseImages.length
+        2: (prev[2] + 1) % tunisianRiseImages.length,
+        3: (prev[3] + 1) % ubcImages.length
       }));
     }, 5000);
 
@@ -93,44 +103,44 @@ const Projects = () => {
   }, [selectedProject, selectedImage, modalImageIndex]);
 
   const projects = [
- {
-  title: 'InfectedSouls',
-  category: 'Gaming Community Forum',
-  icon: Skull,
-  color: 'from-green-500 to-emerald-600',
-  description: 'Full-stack gaming forum with secure authentication, real-time commenting, moderation tools, and role-based admin system. Users can register, verify via Gmail OAuth, post, comment, and participate in a secure community.',
-  technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Gmail API', 'Nodemailer'],
-  features: [
-    'SPA frontend with responsive design',
-    'Email verification & secure login',
-    'Admin roles & moderation tools',
-    'Profanity filtering',
-    'Rate limiting',
-    'Security middleware',
-    'Real-time comments and posts'
-  ],
-  images: secureBackendImages,
-  videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
-  demoUrl: 'https://infectedsouls.net'
-},
     {
-  title: 'InfectedSouls Admin Test Portal',
-  category: 'Admin Test Platform',
-  icon: Shield,
-  color: 'from-orange-500 to-red-600',
-  description: 'Admin test platform for CS 1.6 Zombie Escape server. High-grade admins review and approve candidates via Gmail-only login.',
-  technologies: ['React', 'Firebase Auth', 'Firestore', 'JavaScript'],
-  features: [
-    'Player Admin Test Submission',
-    'Admin Review Panel',
-    'Role-Based Access Control',
-    'Secure Gmail-only login',
-    'Firestore-backed data management'
-  ],
-  images: infectedSoulsImages,
-  videoUrl: null,
-  demoUrl: 'https://admintest.infectedsouls.net/'
-},
+      title: 'InfectedSouls',
+      category: 'Gaming Community Forum',
+      icon: Skull,
+      color: 'from-green-500 to-emerald-600',
+      description: 'Full-stack gaming forum with secure authentication, real-time commenting, moderation tools, and role-based admin system. Users can register, verify via Gmail OAuth, post, comment, and participate in a secure community.',
+      technologies: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT', 'Gmail API', 'Nodemailer'],
+      features: [
+        'SPA frontend with responsive design',
+        'Email verification & secure login',
+        'Admin roles & moderation tools',
+        'Profanity filtering',
+        'Rate limiting',
+        'Security middleware',
+        'Real-time comments and posts'
+      ],
+      images: secureBackendImages,
+      videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
+      demoUrl: 'https://infectedsouls.net'
+    },
+    {
+      title: 'InfectedSouls Admin Test Portal',
+      category: 'Admin Test Platform',
+      icon: Shield,
+      color: 'from-orange-500 to-red-600',
+      description: 'Admin test platform for CS 1.6 Zombie Escape server. High-grade admins review and approve candidates via Gmail-only login.',
+      technologies: ['React', 'Firebase Auth', 'Firestore', 'JavaScript'],
+      features: [
+        'Player Admin Test Submission',
+        'Admin Review Panel',
+        'Role-Based Access Control',
+        'Secure Gmail-only login',
+        'Firestore-backed data management'
+      ],
+      images: infectedSoulsImages,
+      videoUrl: null,
+      demoUrl: 'https://admintest.infectedsouls.net/'
+    },
     {
       title: 'Tunisian Rise',
       category: 'Web Platform',
@@ -147,6 +157,25 @@ const Projects = () => {
       images: tunisianRiseImages,
       videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       demoUrl: '#'
+    },
+    {
+      title: 'United Business Community (UBC)',
+      category: 'Global Agency Platform',
+      icon: Users,
+      color: 'from-blue-600 to-cyan-600',
+      description: 'Global agency platform connecting companies, businesspeople, and government institutions. Includes enterprise dashboards, consultation tools, and corporate collaboration modules.',
+      technologies: ['React', 'Node.js', 'Firebase', 'Tailwind CSS'],
+      features: [
+        'Corporate dashboards & management tools',
+        'Consultation request system',
+        'Multi-region support (Vienna, Brussels, Geneva, Tunisia)',
+        'Project & investment tracking',
+        'Fully responsive design'
+      ],
+      images: ubcImages,
+      videoUrl: 'https://www.youtube.com/embed/YavaEW8azig',
+      demoUrl: 'https://ubcgtubcgt.netlify.app/',
+      comingSoon: false
     },
     {
       title: 'Loxurya',
@@ -178,23 +207,6 @@ const Projects = () => {
         'AI-powered parts matching system',
         'Admin dashboard for inventory',
         'Corporate branding & responsive UI'
-      ],
-      comingSoon: true,
-      demoUrl: '#'
-    },
-    {
-      title: 'United Business Community (UBC)',
-      category: 'Global Agency Platform',
-      icon: Users,
-      color: 'from-blue-600 to-cyan-600',
-      description: 'Global agency platform connecting companies, businesspeople, and government institutions. Includes enterprise dashboards, consultation tools, and corporate collaboration modules.',
-      technologies: ['React', 'Node.js', 'Firebase'],
-      features: [
-        'Corporate dashboards & management tools',
-        'Consultation request system',
-        'Multi-region support (Vienna, Brussels, Geneva, Tunisia)',
-        'Project & investment tracking',
-        'Fully responsive design'
       ],
       comingSoon: true,
       demoUrl: '#'
