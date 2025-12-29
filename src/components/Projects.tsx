@@ -9,8 +9,7 @@ const Projects = () => {
   const [currentImageIndexes, setCurrentImageIndexes] = useState<{ [key: number]: number }>({
     0: 0,
     1: 0,
-    2: 0,
-    3: 0
+    2: 0
   });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -50,26 +49,18 @@ const Projects = () => {
      '/images/projects/adm7.PNG'
   ];
 
-  const cybersecurityImages = [
-    '/images/projects/cybersecurity-1.png',
-    '/images/projects/cybersecurity-2.png',
-    '/images/projects/cybersecurity-3.png'
-  ];
-
   const allProjectImages = [
     secureBackendImages,
-    tunisianRiseImages,
     infectedSoulsImages,
-    cybersecurityImages
+    tunisianRiseImages
   ];
 
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndexes((prev) => ({
         0: (prev[0] + 1) % secureBackendImages.length,
-        1: (prev[1] + 1) % tunisianRiseImages.length,
-        2: (prev[2] + 1) % infectedSoulsImages.length,
-        3: (prev[3] + 1) % cybersecurityImages.length
+        1: (prev[1] + 1) % infectedSoulsImages.length,
+        2: (prev[2] + 1) % tunisianRiseImages.length
       }));
     }, 5000);
 
@@ -140,6 +131,23 @@ const Projects = () => {
   videoUrl: null,
   demoUrl: 'https://admintest.infectedsouls.net/'
 },
+    {
+      title: 'Tunisian Rise',
+      category: 'Web Platform',
+      icon: Globe,
+      color: 'from-blue-500 to-cyan-500',
+      description: 'A web platform connecting the Tunisian diaspora and local initiatives to foster collaboration, development, and innovation across Tunisia.',
+      technologies: ['React', 'Node.js', 'Firebase', 'Firestore', 'MongoDB'],
+      features: [
+        'Tunisian Diaspora Connection',
+        'Community Collaboration',
+        'Local Initiatives Support',
+        'Innovation Hub'
+      ],
+      images: tunisianRiseImages,
+      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      demoUrl: '#'
+    },
     {
       title: 'Loxurya',
       category: 'Luxury Car Rental Platform',
