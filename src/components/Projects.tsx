@@ -10,7 +10,8 @@ const Projects = () => {
     0: 0,
     1: 0,
     2: 0,
-    3: 0
+    3: 0,
+    4: 0
   });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -57,11 +58,23 @@ const Projects = () => {
     '/images/projects/ubc4.png'
   ];
 
+  const loxuryaImages = [
+    '/images/projects/lox1.png',
+    '/images/projects/lox2.png',
+    '/images/projects/lox3.png',
+    '/images/projects/lox4.png',
+    '/images/projects/lox5.png',
+    '/images/projects/lox6.png',
+    '/images/projects/lox7.png',
+    '/images/projects/lox8.png'
+  ];
+
   const allProjectImages = [
     secureBackendImages,
     infectedSoulsImages,
     tunisianRiseImages,
-    ubcImages
+    ubcImages,
+    loxuryaImages
   ];
 
   useEffect(() => {
@@ -70,7 +83,8 @@ const Projects = () => {
         0: (prev[0] + 1) % secureBackendImages.length,
         1: (prev[1] + 1) % infectedSoulsImages.length,
         2: (prev[2] + 1) % tunisianRiseImages.length,
-        3: (prev[3] + 1) % ubcImages.length
+        3: (prev[3] + 1) % ubcImages.length,
+        4: (prev[4] + 1) % loxuryaImages.length
       }));
     }, 5000);
 
@@ -182,17 +196,20 @@ const Projects = () => {
       category: 'Luxury Car Rental Platform',
       icon: Car,
       color: 'from-yellow-500 to-orange-500',
-      description: 'Full-feature luxury car rental platform with web + mobile apps. Features booking, dashboards, premium services, and luxury destinations.',
-      technologies: ['React', 'React Native', 'Node.js', 'Express.js', 'Firebase', 'MongoDB'],
+      description: 'Full-feature luxury car rental platform built with Angular. Features booking system, dashboards, premium services, and luxury destinations showcase.',
+      technologies: ['Angular', 'TypeScript', 'Node.js', 'Express.js', 'Firebase', 'MongoDB', 'RxJS'],
       features: [
         'Fleet & booking management system',
         'Premium service descriptions & concierge',
         'Dashboard for admins and users',
         'Multi-destination showcase',
-        'Mobile app with full booking functionality'
+        'Responsive Angular frontend'
       ],
-      comingSoon: true,
-      demoUrl: '#'
+      images: loxuryaImages,
+      videoUrl: 'https://www.youtube.com/embed/PBs-CreWqUk',
+      demoUrl: 'https://loxuryaa.netlify.app/',
+      comingSoon: false,
+      underConstruction: true
     },
     {
       title: 'BMC & BMC CLUB',
@@ -315,6 +332,11 @@ const Projects = () => {
                       COMING SOON
                     </div>
                   )}
+                  {project.underConstruction && !project.comingSoon && (
+                    <div className="absolute top-4 right-4 px-3 py-1 bg-orange-500 text-white text-xs font-bold rounded-full">
+                      UNDER CONSTRUCTION
+                    </div>
+                  )}
                 </div>
 
                 {/* Project Content */}
@@ -387,6 +409,11 @@ const Projects = () => {
                     {project.comingSoon && (
                       <div className="flex items-center gap-2 px-4 py-2 bg-yellow-100 text-yellow-800 rounded-lg font-medium">
                         <span className="text-sm">In Development</span>
+                      </div>
+                    )}
+                    {project.underConstruction && !project.comingSoon && (
+                      <div className="flex items-center gap-2 px-4 py-2 bg-orange-100 text-orange-800 rounded-lg font-medium">
+                        <span className="text-sm">Under Construction</span>
                       </div>
                     )}
                   </div>
