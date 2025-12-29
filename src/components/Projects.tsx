@@ -11,7 +11,8 @@ const Projects = () => {
     1: 0,
     2: 0,
     3: 0,
-    4: 0
+    4: 0,
+    5: 0
   });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
@@ -69,12 +70,27 @@ const Projects = () => {
     '/images/projects/lox8.png'
   ];
 
+  const bmcImages = [
+    '/images/projects/bmc1.png',
+    '/images/projects/bmc2.png',
+    '/images/projects/bmc3.png',
+    '/images/projects/bmc4.png',
+    '/images/projects/bmc5.png',
+    '/images/projects/bmc6.png',
+    '/images/projects/bmc7.png',
+    '/images/projects/bmc8.png',
+    '/images/projects/bmc9.png',
+    '/images/projects/bmc10.png',
+    '/images/projects/bmc11.png'
+  ];
+
   const allProjectImages = [
     secureBackendImages,
     infectedSoulsImages,
     tunisianRiseImages,
     ubcImages,
-    loxuryaImages
+    loxuryaImages,
+    bmcImages
   ];
 
   useEffect(() => {
@@ -84,7 +100,8 @@ const Projects = () => {
         1: (prev[1] + 1) % infectedSoulsImages.length,
         2: (prev[2] + 1) % tunisianRiseImages.length,
         3: (prev[3] + 1) % ubcImages.length,
-        4: (prev[4] + 1) % loxuryaImages.length
+        4: (prev[4] + 1) % loxuryaImages.length,
+        5: (prev[5] + 1) % bmcImages.length
       }));
     }, 5000);
 
@@ -217,16 +234,19 @@ const Projects = () => {
       icon: Package,
       color: 'from-slate-600 to-slate-800',
       description: 'Corporate platform offering vehicle parts, tutorials, and expert support. Includes B2B and B2C divisions, performance parts, and commercial solutions.',
-      technologies: ['React', 'Node.js', 'Firebase', 'MongoDB'],
+      technologies: ['React', 'Node.js', 'Firebase', 'MongoDB', 'Tailwind CSS'],
       features: [
         'Product catalog & specialized divisions',
         'Tutorials and video guides',
         'AI-powered parts matching system',
-        'Admin dashboard for inventory',
+        'Admin dashboard for inventory management',
         'Corporate branding & responsive UI'
       ],
-      comingSoon: true,
-      demoUrl: '#'
+      images: bmcImages,
+      videoUrl: 'https://www.youtube.com/embed/Xg3I7GHb6rU',
+      demoUrl: 'https://jade-croissant-d10108.netlify.app/',
+      comingSoon: false,
+      underConstruction: true
     },
     {
       title: 'Face Recognition AI',
