@@ -31,8 +31,8 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'ghassen.mabrouk@example.com',
-      href: 'mailto:ghassen.mabrouk@example.com',
+      value: 'ghassenmabrouk2222@gmail.com',
+      href: 'mailto:ghassenmabrouk2222@gmail.com',
       color: 'text-blue-600'
     },
     {
@@ -46,14 +46,14 @@ const Contact = () => {
       icon: Github,
       label: 'GitHub',
       value: '@ghassenmabrouk',
-      href: 'https://github.com',
+      href: 'https://github.com/Ghassenmabrouk',
       color: 'text-gray-700'
     },
     {
       icon: Linkedin,
       label: 'LinkedIn',
       value: 'Ghassen Mabrouk',
-      href: 'https://linkedin.com',
+      href: 'https://www.linkedin.com/in/ghassen-mabrouk-404412325/',
       color: 'text-blue-700'
     }
   ];
