@@ -244,7 +244,7 @@ const Projects = () => {
       ],
       images: bmcImages,
       videoUrl: 'https://www.youtube.com/embed/Xg3I7GHb6rU',
-      demoUrl: 'https://jade-croissant-d10108.netlify.app/',
+      demoUrl: 'https://bmcauto.netlify.app/',
       comingSoon: false,
       underConstruction: true
     },
