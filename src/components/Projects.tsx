@@ -210,10 +210,10 @@ const Projects = () => {
     },
     {
       title: 'Loxurya',
-      category: 'Luxury Car Rental Platform',
+      category: 'Loxury Platform',
       icon: Car,
       color: 'from-yellow-500 to-orange-500',
-      description: 'Full-feature luxury car rental platform built with Angular. Features booking system, dashboards, premium services, and luxury destinations showcase.',
+      description: 'Full-feature loxury platform built with Angular. Features booking system, dashboards, premium services, and luxury destinations showcase.',
       technologies: ['Angular', 'TypeScript', 'Node.js', 'Express.js', 'Firebase', 'MongoDB', 'RxJS'],
       features: [
         'Fleet & booking management system',
