@@ -1,4 +1,3 @@
-import React from 'react';
 import { MapPin, Code, Shield, Smartphone } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { getThemeStyles } from '../utils/themeUtils';
@@ -28,7 +27,7 @@ const About = () => {
                 }}
               >
                 <img
-                  src="https://i.ibb.co/7trj63Hx/portfolioimage.jpg"
+                  src="/images/profile.jpg"
                   alt="Ghassen Mabrouk"
                   className={`w-full h-full object-cover ${currentTheme === 'hacker' ? '' : 'rounded-xl'}`}
                 />

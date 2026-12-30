@@ -1,7 +1,86 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, Github, Smartphone, Shield, Globe, Database, X, ChevronLeft, ChevronRight, Skull, Car, Package, Users, Brain } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { ExternalLink, Shield, Globe, X, ChevronLeft, ChevronRight, Skull, Car, Package, Users, Brain } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { getThemeStyles } from '../utils/themeUtils';
+
+const tunisianRiseImages = [
+  '/images/projects/tunisianrise/tunisianrise-1.png',
+  '/images/projects/tunisianrise/tunisianrise-2.png',
+  '/images/projects/tunisianrise/tunisianrise-3.png',
+  '/images/projects/tunisianrise/tunisianrise-4.png',
+  '/images/projects/tunisianrise/tunisianrise-5.png',
+  '/images/projects/tunisianrise/tunisianrise-6.png',
+  '/images/projects/tunisianrise/tunisianrise-7.png',
+  '/images/projects/tunisianrise/tunisianrise-8.png'
+];
+
+const secureBackendImages = [
+  '/images/projects/forum/forum-1.png',
+  '/images/projects/forum/forum-2.png',
+  '/images/projects/forum/forum-3.png',
+  '/images/projects/forum/forum-4.png',
+  '/images/projects/forum/forum-5.png',
+  '/images/projects/forum/forum-6.png',
+  '/images/projects/forum/forum-7.png',
+  '/images/projects/forum/forum-8.png',
+  '/images/projects/forum/forum-9.png',
+  '/images/projects/forum/forum-10.png',
+  '/images/projects/forum/forum-11.png',
+  '/images/projects/forum/forum-12.png',
+  '/images/projects/forum/forum-13.png',
+  '/images/projects/forum/forum-14.png',
+  '/images/projects/forum/forum-15.png',
+  '/images/projects/forum/forum-16.png',
+  '/images/projects/forum/forum-17.png',
+  '/images/projects/forum/forum-18.png',
+  '/images/projects/forum/forum-19.png',
+  '/images/projects/forum/forum-20.png',
+  '/images/projects/forum/forum-21.png',
+  '/images/projects/forum/forum-22.png',
+  '/images/projects/forum/forum-23.png'
+];
+
+const infectedSoulsImages = [
+  '/images/projects/adm1.PNG',
+  '/images/projects/adm2.PNG',
+  '/images/projects/adm3.PNG',
+  '/images/projects/adm4.PNG',
+  '/images/projects/adm5.PNG',
+  '/images/projects/adm6.PNG',
+  '/images/projects/adm7.PNG'
+];
+
+const ubcImages = [
+  '/images/projects/ubc1.png',
+  '/images/projects/ubc2.png',
+  '/images/projects/ubc3.png',
+  '/images/projects/ubc4.png'
+];
+
+const loxuryaImages = [
+  '/images/projects/lox1.PNG',
+  '/images/projects/lox2.PNG',
+  '/images/projects/lox3.PNG',
+  '/images/projects/lox4.PNG',
+  '/images/projects/lox5.PNG',
+  '/images/projects/lox6.PNG',
+  '/images/projects/lox7.PNG',
+  '/images/projects/lox8.PNG'
+];
+
+const bmcImages = [
+  '/images/projects/bmc1.PNG',
+  '/images/projects/bmc2.PNG',
+  '/images/projects/bmc3.PNG',
+  '/images/projects/bmc4.PNG',
+  '/images/projects/bmc5.PNG',
+  '/images/projects/bmc6.PNG',
+  '/images/projects/bmc7.PNG',
+  '/images/projects/bmc8.PNG',
+  '/images/projects/bmc9.PNG',
+  '/images/projects/bmc10.PNG',
+  '/images/projects/bmc11.PNG'
+];
 
 const Projects = () => {
   const { currentTheme, theme } = useTheme();
@@ -16,82 +95,12 @@ const Projects = () => {
   });
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
-  const [selectedProject, setSelectedProject] = useState<any>(null);
+  const [selectedProject, setSelectedProject] = useState<{ images?: string[] } | null>(null);
   const [modalImageIndex, setModalImageIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
   const [showSwipeHint, setShowSwipeHint] = useState(true);
-  
-  const tunisianRiseImages = [
-    '/images/projects/tunisianrise-1.PNG',
-    '/images/projects/tunisianrise-2.PNG',
-    '/images/projects/tunisianrise-3.PNG',
-    '/images/projects/tunisianrise-4.PNG'
-  ];
-
-  const secureBackendImages = [
-    '/images/projects/inf1.PNG',
-    '/images/projects/inf2.PNG',
-    '/images/projects/inf3.PNG',
-    '/images/projects/inf4.PNG',
-    '/images/projects/inf5.PNG',
-    '/images/projects/inf6.PNG',
-    '/images/projects/inf7.PNG',
-    '/images/projects/inf8.PNG',
-    '/images/projects/inf9.PNG',
-    '/images/projects/inf10.PNG'
-  ];
-
-  const infectedSoulsImages = [
-    '/images/projects/adm1.PNG',
-    '/images/projects/adm2.PNG',
-    '/images/projects/adm3.PNG',
-    '/images/projects/adm4.PNG',
-    '/images/projects/adm5.PNG',
-    '/images/projects/adm6.PNG',
-    '/images/projects/adm7.PNG'
-  ];
-
-  const ubcImages = [
-    '/images/projects/ubc1.png',
-    '/images/projects/ubc2.png',
-    '/images/projects/ubc3.png',
-    '/images/projects/ubc4.png'
-  ];
-
-  const loxuryaImages = [
-    '/images/projects/lox1.png',
-    '/images/projects/lox2.png',
-    '/images/projects/lox3.png',
-    '/images/projects/lox4.png',
-    '/images/projects/lox5.png',
-    '/images/projects/lox6.png',
-    '/images/projects/lox7.png',
-    '/images/projects/lox8.png'
-  ];
-
-  const bmcImages = [
-    '/images/projects/bmc1.png',
-    '/images/projects/bmc2.png',
-    '/images/projects/bmc3.png',
-    '/images/projects/bmc4.png',
-    '/images/projects/bmc5.png',
-    '/images/projects/bmc6.png',
-    '/images/projects/bmc7.png',
-    '/images/projects/bmc8.png',
-    '/images/projects/bmc9.png',
-    '/images/projects/bmc10.png',
-    '/images/projects/bmc11.png'
-  ];
-
-  const allProjectImages = [
-    secureBackendImages,
-    infectedSoulsImages,
-    tunisianRiseImages,
-    ubcImages,
-    loxuryaImages,
-    bmcImages
-  ];
+  const modalImages = selectedProject?.images;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -152,7 +161,7 @@ const Projects = () => {
       ],
       images: secureBackendImages,
       videoUrl: 'https://www.youtube.com/embed/S0bOACxoVXc',
-      demoUrl: 'https://infectedsouls.net'
+      demoUrl: 'https://forum-infected-souls-frontend.pages.dev/'
     },
     {
       title: 'InfectedSouls Admin Test Portal',
@@ -170,7 +179,7 @@ const Projects = () => {
       ],
       images: infectedSoulsImages,
       videoUrl: null,
-      demoUrl: 'https://admintest.infectedsouls.net/'
+      demoUrl: 'https://tntinfectedsouls.pages.dev'
     },
     {
       title: 'Tunisian Rise',
@@ -186,8 +195,8 @@ const Projects = () => {
         'Innovation Hub'
       ],
       images: tunisianRiseImages,
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-      demoUrl: 'tunisianrise.org'
+      videoUrl: null,
+      demoUrl: 'https://tunisianrise.org'
     },
     {
       title: 'United Business Community (UBC)',
@@ -205,7 +214,7 @@ const Projects = () => {
       ],
       images: ubcImages,
       videoUrl: 'https://www.youtube.com/embed/YavaEW8azig',
-      demoUrl: 'https://ubcgtubcgt.netlify.app/',
+      demoUrl: null,
       comingSoon: false
     },
     {
@@ -224,7 +233,7 @@ const Projects = () => {
       ],
       images: loxuryaImages,
       videoUrl: 'https://www.youtube.com/embed/PBs-CreWqUk',
-      demoUrl: 'https://loxuryaa.netlify.app/',
+      demoUrl: null,
       comingSoon: false,
       underConstruction: true
     },
@@ -244,7 +253,7 @@ const Projects = () => {
       ],
       images: bmcImages,
       videoUrl: 'https://www.youtube.com/embed/Xg3I7GHb6rU',
-      demoUrl: 'https://bmcauto.netlify.app/',
+      demoUrl: null,
       comingSoon: false,
       underConstruction: true
     },
@@ -302,9 +311,6 @@ const Projects = () => {
                       setModalImageIndex(currentImageIndexes[index]);
                       setSelectedImage(project.images[currentImageIndexes[index]]);
                       setShowSwipeHint(true);
-                    } else if (project.image) {
-                      setSelectedImage(project.image);
-                      setSelectedProject(null);
                     }
                   }}
                 >
@@ -337,11 +343,9 @@ const Projects = () => {
                       </div>
                     </div>
                   ) : (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                    />
+                    <div className={`w-full h-full bg-gradient-to-br ${project.color} flex items-center justify-center`}>
+                      <Icon size={56} className="text-white/80 group-hover:scale-110 transition-transform duration-500" />
+                    </div>
                   )}
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-300"></div>
                   <div className={`absolute top-4 left-4 p-2 rounded-lg bg-gradient-to-r ${project.color} text-white`}>
@@ -415,7 +419,7 @@ const Projects = () => {
                         <span className="text-sm font-medium">Video</span>
                       </button>
                     )}
-                    {!project.comingSoon && project.demoUrl !== '#' && (
+                    {!project.comingSoon && project.demoUrl && project.demoUrl !== '#' && (
                       <a
                         href={project.demoUrl}
                         target="_blank"
@@ -497,14 +501,14 @@ const Projects = () => {
             <X size={24} />
           </button>
 
-          {selectedProject?.images && (
+          {modalImages && (
             <>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  const prevIndex = modalImageIndex === 0 ? selectedProject.images.length - 1 : modalImageIndex - 1;
+                  const prevIndex = modalImageIndex === 0 ? modalImages.length - 1 : modalImageIndex - 1;
                   setModalImageIndex(prevIndex);
-                  setSelectedImage(selectedProject.images[prevIndex]);
+                  setSelectedImage(modalImages[prevIndex]);
                   setShowSwipeHint(false);
                 }}
                 className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all duration-300 z-20 backdrop-blur-sm"
@@ -515,9 +519,9 @@ const Projects = () => {
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  const nextIndex = (modalImageIndex + 1) % selectedProject.images.length;
+                  const nextIndex = (modalImageIndex + 1) % modalImages.length;
                   setModalImageIndex(nextIndex);
-                  setSelectedImage(selectedProject.images[nextIndex]);
+                  setSelectedImage(modalImages[nextIndex]);
                   setShowSwipeHint(false);
                 }}
                 className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all duration-300 z-20 backdrop-blur-sm"
@@ -534,16 +538,16 @@ const Projects = () => {
               className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
             />
 
-            {selectedProject?.images && (
+            {modalImages && (
               <>
                 <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm">
-                  {selectedProject.images.map((_: any, index: number) => (
+                  {modalImages.map((_, index: number) => (
                     <button
                       key={index}
                       onClick={(e) => {
                         e.stopPropagation();
                         setModalImageIndex(index);
-                        setSelectedImage(selectedProject.images[index]);
+                        setSelectedImage(modalImages[index]);
                         setShowSwipeHint(false);
                       }}
                       className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${

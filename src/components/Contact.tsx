@@ -42,8 +42,8 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'ghassenmabrouk2222@gmail.com',
-      href: 'mailto:ghassenmabrouk2222@gmail.com',
+      value: 'gaston20192020@gmail.com',
+      href: 'mailto:gaston20192020@gmail.com',
       color: 'text-blue-600'
     },
     {
@@ -303,7 +303,7 @@ const Contact = () => {
           {/* Footer */}
           <div className="text-center mt-16 pt-8 border-t border-gray-200">
             <p className="text-gray-600">
-              © 2025 Ghassen Mabrouk. Ready to create impactful digital solutions together.
+              © {new Date().getFullYear()} Ghassen Mabrouk. Ready to create impactful digital solutions together.
             </p>
           </div>
         </div>

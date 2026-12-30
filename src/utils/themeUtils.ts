@@ -3,7 +3,6 @@ import { ThemeType } from '../types/theme';
 export const getThemeStyles = (currentTheme: ThemeType) => {
   const isHacker = currentTheme === 'hacker';
   const isDeveloper = currentTheme === 'developer';
-  const isProfessional = currentTheme === 'professional';
 
   return {
     sectionBg: isHacker ? 'bg-black' : isDeveloper ? 'bg-slate-900' : 'bg-white',

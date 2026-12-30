@@ -1,9 +1,8 @@
-import React from 'react';
 import { ChevronDown, Github, Linkedin, Mail } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Hero = () => {
-  const { theme, currentTheme } = useTheme();
+  const { currentTheme } = useTheme();
 
   const getBackgroundStyle = () => {
     if (currentTheme === 'hacker') {
@@ -131,7 +130,7 @@ const Hero = () => {
 
           <div className="flex items-center justify-center gap-6 mb-16">
             <a
-              href="https://github.com"
+              href="https://github.com/Ghassenmabrouk"
               target="_blank"
               rel="noopener noreferrer"
               className={getSocialIconStyle()}
@@ -139,7 +138,7 @@ const Hero = () => {
               <Github size={24} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/ghassen-mabrouk-404412325/"
               target="_blank"
               rel="noopener noreferrer"
               className={getSocialIconStyle()}
@@ -147,7 +146,7 @@ const Hero = () => {
               <Linkedin size={24} />
             </a>
             <a
-              href="mailto:ghassen@example.com"
+              href="mailto:gaston20192020@gmail.com"
               className={getSocialIconStyle()}
             >
               <Mail size={24} />

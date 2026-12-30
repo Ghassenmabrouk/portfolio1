@@ -1,4 +1,3 @@
-import React from 'react';
 import { Code, Smartphone, Database, Shield, Server, Globe } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
 import { getThemeStyles } from '../utils/themeUtils';
